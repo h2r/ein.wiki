@@ -1,16 +1,26 @@
 Congratulations on making it through the readme.
 
-You can now begin using ein to interact with objects using the robot.
+You can now begin using ein to interact with objects using the robot. This tutorial is organized as follows:
+
+* Calibration
+* Scanning Objects
+* Process raw data of each collected class. (Minutes per class).
+* Cache detector data for each class (minutes per class).
+* Load detectors for a specified subset of objects (fast, can be changed online according to context if you want).
+* Define table workspace with the "fence".
+* Map objects in workspace yielding detections (may need to tweak this for you if yours is smaller but we have a good routine to start with).
+* Get workspace detections to your external program.
+
+
 
 The program is has a main executable, ein, with a gui for monitoring behavior, and a client for sending it commands, ein_client.py, which sends commands to ein over a ROS topic. Any program can send commands on the same topic and control ein. It is thus possible to use ein as a standalone apparatus for experiments or to hand control of the robot back and forth between ein and another program.
 
-When Ein starts, the arm it controls will move to a ready position in front of the robot in a crane pose with the end effector pointed in the negative z direction.
+When ein starts, the arm it controls will move to a ready position in front of the robot in a crane pose with the end effector pointed in the negative z direction.
 
 When you issue a command through the repl you must end with a " ;", space followed by a semi-colon. If you do not leave a space, the semicolon will be parsed as part of the final word.
 
-### Basic Movement
+# Basic Movement
 
-## Basic Movement
 You can move the end effector in Cartesian coordinates using "wasdqe" when focused on a gui window (the main window requires focus on an interior element so if you encounter difficulty try another window like the Gradient Viewer or Object Viewer) or commands issues via the repl: 
 ```
 xUp ;
@@ -32,7 +42,25 @@ xUp 5 replicateWord ;
 ```
 This pushes 5 copies of xUp onto the stack and executes, resulting in a movement of 5 cm by default.
 
+# Calibration
 
+# Scanning Objects
+
+## Crane Grasp Annotated Quick Scans
+
+## Un-Annotated Full Scan
+
+# Process raw data of each collected class. (Minutes per class).
+
+# Cache detector data for each class (minutes per class).
+
+# Load detectors for a specified subset of objects (fast, can be changed online according to context if you want).
+
+# Define table workspace with the "fence".
+
+# Map objects in workspace yielding detections (may need to tweak this for you if yours is smaller but we have a good routine to start with).
+
+# Get workspace detections to your external program, send commands to ein over a topic.
 
 
 setTable ;
