@@ -9,20 +9,24 @@ When Ein starts, the arm it controls will move to a ready position in front of t
 When you issue a command through the repl you must end with a " ;", space followed by a semi-colon. If you do not leave a space, the semicolon will be parsed as part of the final word.
 
 You can move the end effector in Cartesian coordinates using "wasdqe" when focused on a gui window (the main window requires focus on an interior element so if you encounter difficulty try another window like the Gradient Viewer or Object Viewer) or commands issues via the repl: 
-
+```
 xUp ;
 zDown ;
-
+```
 These commands move the end effector by an increment which you can set. The default is 1cm or 0.01. You can reset to the default by issuing
-
+```
 setMovementSpeedMoveFast ;
-
-Use tab complete to explore related setMovementSpeedMove* commands, and you can find these words in ein_movement.cpp.
+```
+Use tab complete to explore related setMovementSpeedMove* commands, and you can find these words in ein_movement.cpp. Next, you can change the orientation of the end effector by issuing 
+```
+OXUp ;
+```
+and related commands, which rotates the end effector about the X axis in the positive direction. Shift + "wasdqe" in a gui window will do the same.
 
 Moving one increment at a time is tiresome, so try issuing
-
+```
 xUp 5 replicateWord ;
-
+```
 This pushes 5 copies of xUp onto the stack and executes, resulting in a movement of 5 cm by default.
 
 
