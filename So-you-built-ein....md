@@ -8,6 +8,8 @@ When Ein starts, the arm it controls will move to a ready position in front of t
 
 When you issue a command through the repl you must end with a " ;", space followed by a semi-colon. If you do not leave a space, the semicolon will be parsed as part of the final word.
 
+### Basic Movement
+
 You can move the end effector in Cartesian coordinates using "wasdqe" when focused on a gui window (the main window requires focus on an interior element so if you encounter difficulty try another window like the Gradient Viewer or Object Viewer) or commands issues via the repl: 
 ```
 xUp ;
