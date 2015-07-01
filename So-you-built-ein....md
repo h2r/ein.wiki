@@ -10,6 +10,7 @@ When you issue a command through the repl you must end with a " ;", space follow
 
 ### Basic Movement
 
+## Basic Movement
 You can move the end effector in Cartesian coordinates using "wasdqe" when focused on a gui window (the main window requires focus on an interior element so if you encounter difficulty try another window like the Gradient Viewer or Object Viewer) or commands issues via the repl: 
 ```
 xUp ;
