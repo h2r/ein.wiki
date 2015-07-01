@@ -4,11 +4,11 @@ You can now begin using ein to interact with objects using the robot. This tutor
 
 * Calibration
 * Scanning objects
-* Process raw data of each collected class. (Minutes per class).
-* Cache detector data for each class (minutes per class).
-* Load detectors for a specified subset of objects (fast, can be changed online according to context if you want).
+* Process raw data of each collected class.
+* Cache detector data for each class.
+* Load detectors for a specified subset of objects online.
 * Define table workspace with the "fence".
-* Map objects in workspace yielding detections (may need to tweak this for you if yours is smaller but we have a good routine to start with).
+* Map objects in workspace yielding detections.
 * Get workspace detections to your external program.
 
 
@@ -50,15 +50,15 @@ This pushes 5 copies of xUp onto the stack and executes, resulting in a movement
 
 ## Un-Annotated Full Scan
 
-# Process raw data of each collected class. (Minutes per class).
+# Process raw data of each collected class.
 
-# Cache detector data for each class (minutes per class).
+# Cache detector data for each class.
 
-# Load detectors for a specified subset of objects (fast, can be changed online according to context if you want).
+# Load detectors for a specified subset of objects.
 
 # Define table workspace with the "fence".
 
-# Map objects in workspace yielding detections (may need to tweak this for you if yours is smaller but we have a good routine to start with).
+# Map objects in workspace yielding detections.
 
 # Get workspace detections to your external program, send commands to ein over a topic.
 
