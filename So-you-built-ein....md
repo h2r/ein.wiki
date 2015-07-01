@@ -49,9 +49,11 @@ There are some quantities pertaining to the workspace and end effector that need
 * IR sensor offset.
 * Camera intrinsics.
 
+These quantities need to be set for each arm separately.
+
 ## Setting the fence.
 
-Ein assumes you will be working on flat table parallel to Baxter's xy plane and that you will restrict the working area so that distracting objects are not visible from the crane grasp pose within the workspace, or "fenced region". 
+Ein assumes you will be working on flat table parallel to Baxter's xy plane and that you will restrict the working area so that distracting objects are not visible from the crane grasp pose within the workspace, or "fenced region". This can be observed in the Object Map View which can be viewed in its own window and is replicated in the ein main window. It is the red box. The large oriented circle in the center of the map is Baxter and the small oriented circle is the end effector projected into the plane of the workspace.
 
 Right now you need to change the values of 
 ```
@@ -62,7 +64,35 @@ ms->config.mapSearchFenceYMax = 1.25;
 ```
 within pilotInit() in ein.cpp and recompile to change the fence. Note that these are set twice, once for each hand, so make sure you are changing the values you think you are.
 
-If the fence is not set sufficiently within the working area, ein will become distracted during mapping, causing the workflow to slow and introducing spurious detections. Although spurious detections can be ignored by creating a background image class, it is best to set the fence well. 
+If the fence is not set sufficiently within the working area, ein will become distracted during mapping, causing the workflow to slow and introducing spurious detections. Although spurious detections can be ignored by creating a background image class, it is best to set the fence carefully. If ein gets distracted by the table edge, floor, or another out of workspace object, you should adjust your fence to prevent it.
+
+## Table height.
+
+Ein assumes that there is a table inside the workspace, parallel to Baxter's xy plane and thus at a constant z-coordinate. You must set this height manually, and it must be set carefully if you require flush grasps. This is important to stay on top of because Baxter's sensor value can drift over a short period, so if flush grasps work one day they may miss a couple of days later.
+
+To set the table height, drive the end effector so that the gripper is 1-3 cm above the table and issue
+```
+setTable ;
+```
+which should yield something like
+```
+Looks like the table reading hasn't steadied for the wait of 2 .
+  current, last, delta: 0.192946 0.1931 0.000154744
+```
+repeated in ein's stdout. If you see zeros or spurious values, something is wrong. The values of 0.19 are the OPPOSITE of the z-coordinate of the table in Baxter's base frame. One is the current reading and the other is an average. The third number is the difference. If the difference is small, the average did not "catch up", so run it again, but if the end effector is stationary when you issue the command, it should run for enough iterations to stablize during one call. Note that the end effector position as reported by ein in the main window is NOT the coordinate of the tip of the gripper, but is about 10 cm behind the stock parallel gripper tip.
+
+Issue 
+```
+saveCalibration ;
+```
+and you should see something like
+```
+Writing calibration information to /home/oberlin/dev/catkin_ws/src/ein/streamTest/config/leftCalibration.yml ...done.
+```
+The table height is now set for this arm and will be reloaded to this value if you restart.
+## Gripper mask.
+## IR sensor offset.
+## Camera intrinsics.
  
 # Scanning objects
 
