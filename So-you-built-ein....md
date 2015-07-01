@@ -3,7 +3,7 @@ Congratulations on making it through the readme.
 You can now begin using ein to interact with objects using the robot. This tutorial is organized as follows:
 
 * Calibration
-* Scanning Objects
+* Scanning objects
 * Process raw data of each collected class. (Minutes per class).
 * Cache detector data for each class (minutes per class).
 * Load detectors for a specified subset of objects (fast, can be changed online according to context if you want).
@@ -44,7 +44,7 @@ This pushes 5 copies of xUp onto the stack and executes, resulting in a movement
 
 # Calibration
 
-# Scanning Objects
+# Scanning objects
 
 ## Crane Grasp Annotated Quick Scans
 
