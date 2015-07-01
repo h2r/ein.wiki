@@ -43,11 +43,11 @@ This pushes 5 copies of xUp onto the stack and executes, resulting in a movement
 
 There are some quantities pertaining to the workspace and end effector that need to be collected so that ein can make simplifying assumptions about your workspace and calibrate the sensors to your Baxter and gripper of choice.
 
-*Setting the fence.
-*Table height.
-*Gripper mask.
-*IR sensor offset.
-*Camera intrinsics.
+* Setting the fence.
+* Table height.
+* Gripper mask.
+* IR sensor offset.
+* Camera intrinsics.
 
 ## Setting the fence.
 
