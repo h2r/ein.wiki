@@ -182,13 +182,22 @@ scanObjectStream 1 changeToHeight assumeBeeHome ;
 # Process raw data of each collected class.
 ```
 "autoClass5_left" "autoClass4_left" 2 setClassLabels ;
-```
-```
 "autoClass4_left" setTargetClass ;
+populateStreamBuffers ;
+integrateImageStreamBufferCrops ;
 ```
+
+During training, these two commands are issued to generate the range map and servo images, respectively:
+```
+integrateRangeStreamBuffer ;
+integrateImageStreamBufferServoImages ;
+```
+You don't need to run them again but can if you collect more registered data.
 
 # Cache detector data for each class.
-
+```
+trainAndWriteFocusedClassKnn ;
+```
 
 # Load detectors for a specified subset of objects.
 ```
@@ -196,9 +205,11 @@ trainModelsFromLabels "autoClass5_left" "autoClass4_left" 2 setClassLabels ;
 ```
 ```
 "autoClass4_left" setTargetClass ;
-```
-```
 pickFocusedClass 1 changeToHeight assumeBeeHome ;
+```
+or
+```
+createCachedClassifierFromClassLabels ;
 ```
 # Map objects in workspace yielding detections.
 
