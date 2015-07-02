@@ -212,7 +212,19 @@ or
 createCachedClassifierFromClassLabels ;
 ```
 # Map objects in workspace yielding detections.
-
+```
+mappingPatrol clearMapForPatrol clearBlueBoxMemories ;
+```
+```
+"autoClass4_left" deliverTargetObject ;
+```
+```
+setPlaceModeToHold ;
+```
+```
+zeroGOn ;
+zeroGOff ;
+```
 # Get workspace detections to your external program, send commands to ein over a topic.
 
 
