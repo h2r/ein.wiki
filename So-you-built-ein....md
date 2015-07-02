@@ -90,8 +90,35 @@ and you should see something like
 Writing calibration information to /home/oberlin/dev/catkin_ws/src/ein/streamTest/config/leftCalibration.yml ...done.
 ```
 The table height is now set for this arm and will be reloaded to this value if you restart.
+
 ## Gripper mask.
+
+It is important to mask out the gripper from the wrist camera image.  Ein ships with masks for the small parallel electric gripper finger that comes with Baxter, but odds are you will have to make your own. Use 
+```
+1 changeToHeight assumeCalibrationPose ;
+```
+to move to a good IK spot. It would be good to include this point in your workspace. Now, put a textured background on the table so that it covers the entire wrist cam image. The camera should not change saturation level significantly while looking at different portions of the background. Issue
+```
+setGripperMaskWithMotion ;
+```
+and watch as
+```
+(data_dir)/config/leftGripperMask.bmp
+```
+changes. Experiment with different backgrounds. You can manually modify this mask and save it as a binary bitmap if the auto mask fails.
+
 ## IR sensor offset.
+
+If your range map scans have a double image, you probably need to calibrate the offset of the IR range finder from the end effector z axis.  You need an IR opaque cylindrical object (henceforth IR Marker) of about 0.5 cm diameter and 1-2 cm height. Issue 
+```
+closeGripper 1 changeToHeight assumeCalibrationPose ;
+```
+then drive the arm down so that the end effector tip clears the IR Marker by 2 cm and position the marker directly under the gripper tip, which is at 0 in the local xy plane of the end effector. Issue 
+```
+setIROffset ;
+```
+and read the output. It will tell you how much it was adjusted. If it is calibrated well, you should see a single image of IR Marker in the Range Map View.
+
 ## Camera intrinsics.
  
 # Scanning objects
@@ -111,10 +138,5 @@ The table height is now set for this arm and will be reloaded to this value if y
 # Map objects in workspace yielding detections.
 
 # Get workspace detections to your external program, send commands to ein over a topic.
-
-
-setTable ;
-
-saveCalibration ;
 
 
