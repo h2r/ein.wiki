@@ -172,11 +172,14 @@ to save.
 # Scanning objects
 
 ## Crane Grasp Annotated Quick Scans
-
+```
+scanObjectStreamAnnotated 1 changeToHeight assumeBeeHome ;
+```
 ## Un-Annotated Full Scan
-
+```
+scanObjectStream 1 changeToHeight assumeBeeHome ;
+```
 # Process raw data of each collected class.
-
 ```
 "autoClass5_left" "autoClass4_left" 2 setClassLabels ;
 ```
@@ -184,9 +187,7 @@ to save.
 "autoClass4_left" setTargetClass ;
 ```
 
-
 # Cache detector data for each class.
-
 
 
 # Load detectors for a specified subset of objects.
