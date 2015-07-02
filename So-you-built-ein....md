@@ -105,7 +105,11 @@ and watch as
 ```
 (data_dir)/config/leftGripperMask.bmp
 ```
-changes. Experiment with different backgrounds. You can manually modify this mask and save it as a binary bitmap if the auto mask fails.
+changes. Experiment with different backgrounds. You can manually modify this mask and save it as a binary bitmap if the auto mask fails. You can check gripper mask coverage in the Object Map Viewer. Issue
+```
+density ;
+```
+to refresh the frame in Object Map Viewer. The gripper mask should appear in transparent blue. 
 
 ## IR sensor offset.
 
@@ -119,7 +123,51 @@ setIROffset ;
 ```
 and read the output. It will tell you how much it was adjusted. If it is calibrated well, you should see a single image of IR Marker in the Range Map View.
 
+Upon successful calibration, issue
+```
+saveCalibration
+```
+to save.
+
 ## Camera intrinsics.
+
+You must perform table height calibration with 
+```
+setTable ;
+```
+as described above before calibrating the camera. 
+
+Now we need to calibrate the camera intrinsics and extrinsics, like vanishing point, radial distortion, and the projection of the end effector into the image at different heights. This will allow us to localize points in the image for servoing. 
+
+You need a light colored background on the table that will span the camera image during the process. You will place a flat, black marker (Image Marker) of small diameter, around 0.5 cm, on the background and it will be localized repeatedly by finding the darkest point in a time averaged image. Gaffer tape works well, it's not too shiny. You must monitor the process to detect failure. The most common mode of failure for calibration is that something in the background is detected instead of the marker. If this happens you must restart ein and try again. 
+
+Issue
+```
+closeGripper 1 changeToHeight assumeCalibrationPose ;
+```
+and steer the end effector down so that the tip of the gripper (or 0 in the end effector local xy plane) is just above Image Marker. Now issue
+```
+calibrateRGBCameraIntrinsics openGripper ;
+```
+Check the Object Viewer to make sure the gripper is masked out. It can easily register as the darkest point and require a restart.  Watch the Wrist View either in the Ein window or in its own window. Each time the darkness is detected, a red targeting box will appear around the detected point. The arm will move soon after detection, so you must watch and ensure that the box is around Image Marker as soon as it appears; the marker will remain in the old spot as the camera image changes.  If a single red box appears in a place other than directly over the center of Image Marker, the calibration is bad and you must restart. You may find it necessary to increase the coverage of your light colored background.
+
+First the vanishing point reticle is calibrated. It is a blue and yellow circle and should remain near the center of the image. The crop Baxter sends from the wrist cam will be adjusted so that the vanishing point is at the center of the image. It probably shouldn't move too much from factory settings. 
+
+If the blue-yellow end effector projection line becomes severely distorted, it is a sign something has gone wrong. Sometimes this happens due to a bad darkness detection, and very rarely it can happen due to instability of calibration points leading to an ill defined system. If this happens, you should calibrate again.
+
+It is very useful to monitor ein's stdout to get a feel for the rhythm of the process.
+
+Once calibration has finished, you should see a green cross over Image Marker. Calibration happens at 4 heights (heights 0, 1, 2, and 3) and the results are interpolated. This has worked pretty well so far. If one of the 4 levels is bad, it will affect adjacent levels. Right now everything happens on level 1 by default, so let's check the accuracy at level 1. Issue
+```
+1 changeToHeight ;
+```
+and make sure the green cross is directly over Image Marker. Move around the xy plane. The green cross should be within a centimeter or two of Image Marker within a quarter screen width of the vanishing point and should exhibit less error near the vanishing point. You can notice the quantization induced by the joint sensors, and if you are accurate to within a small multiple of that noise, things are good.
+
+Upon successful calibration, issue
+```
+saveCalibration
+```
+to save.
  
 # Scanning objects
 
@@ -129,12 +177,28 @@ and read the output. It will tell you how much it was adjusted. If it is calibra
 
 # Process raw data of each collected class.
 
+```
+"autoClass5_left" "autoClass4_left" 2 setClassLabels ;
+```
+```
+"autoClass4_left" setTargetClass ;
+```
+
+
 # Cache detector data for each class.
 
+
+
 # Load detectors for a specified subset of objects.
-
-# Define table workspace with the "fence".
-
+```
+trainModelsFromLabels "autoClass5_left" "autoClass4_left" 2 setClassLabels ;
+```
+```
+"autoClass4_left" setTargetClass ;
+```
+```
+pickFocusedClass 1 changeToHeight assumeBeeHome ;
+```
 # Map objects in workspace yielding detections.
 
 # Get workspace detections to your external program, send commands to ein over a topic.
