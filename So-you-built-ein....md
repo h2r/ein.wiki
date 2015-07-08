@@ -190,6 +190,7 @@ scanObjectStream 1 changeToHeight assumeBeeHome ;
 populateStreamBuffers ;
 integrateImageStreamBufferCrops ;
 ```
+Wait for populateStreamBuffers to complete successfully before moving to integrateImageStreamBufferCrops 
 
 During training, these two commands are issued to generate the range map and servo images, respectively:
 ```
