@@ -172,9 +172,13 @@ to save.
 # Scanning objects
 
 ## Crane Grasp Annotated Quick Scans
+
+Run this command:
 ```
 scanObjectStreamAnnotated 1 changeToHeight assumeBeeHome ;
 ```
+Lower the gripper to the annotated scan. When complete, hit 'y'. 
+
 ## Un-Annotated Full Scan
 ```
 scanObjectStream 1 changeToHeight assumeBeeHome ;
