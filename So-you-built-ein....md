@@ -192,6 +192,14 @@ integrateImageStreamBufferCrops ;
 ```
 Wait for populateStreamBuffers to complete successfully before moving to integrateImageStreamBufferCrops 
 
+After scanning all objects, for each class (in one line)
+
+```
+integrateImageStreamBufferCrops populateStreamBuffers "class" setTargetClass ;
+```
+
+Then run the below "trainModelsFromLabels" command
+
 During training, these two commands are issued to generate the range map and servo images, respectively:
 ```
 integrateRangeStreamBuffer ;
