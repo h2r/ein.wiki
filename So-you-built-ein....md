@@ -229,6 +229,9 @@ createCachedClassifierFromClassLabels ;
 mappingPatrol clearMapForPatrol clearBlueBoxMemories ;
 ```
 ```
+mapLocal ;
+```
+```
 "autoClass4_left" deliverTargetObject ;
 ```
 ```
