@@ -41,3 +41,20 @@ writeFocusedClass ;
 ## Place Mode
 
 ## Grasp Mode
+
+# Scanning
+
+```
+<EePoseWord> <EePoseWord> scanObjectStreamWaypoints ;
+<EePoseWord> <EePoseWord> scanObjectStreamWaypoints3d ;
+```
+
+## Scan Mode
+
+# Mapping
+
+```
+<EePoseWord> <EePoseWord> mapWaypoints ;
+```
+
+## Patrol Mode
