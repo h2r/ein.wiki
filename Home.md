@@ -2,3 +2,4 @@ So you build Ein... Now what? Reading through the tutorial will give some exampl
 
 ## Pages
 [Tutorial](https://github.com/h2r/ein/wiki/Tutorial)
+[Reference](https://github.com/h2r/ein/wiki/Reference)
