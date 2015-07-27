@@ -171,6 +171,11 @@ to save.
  
 # Scanning objects
 
+To view the current classes, issue:
+```
+printClassLabels ;
+```
+
 ## Crane Grasp Annotated Quick Scans
 
 Run this command:
@@ -185,7 +190,7 @@ scanObjectStream 1 changeToHeight assumeBeeHome ;
 ```
 # Process raw data of each collected class.
 ```
-"autoClass5_left" "autoClass4_left" 2 setClassLabels ;
+endArgs "autoClass5_left" "autoClass4_left" setClassLabels ;
 "autoClass4_left" setTargetClass ;
 populateStreamBuffers ;
 integrateImageStreamBufferCrops ;
@@ -214,7 +219,7 @@ trainAndWriteFocusedClassKnn ;
 
 # Load detectors for a specified subset of objects.
 ```
-trainModelsFromLabels "autoClass5_left" "autoClass4_left" 2 setClassLabels ;
+trainModelsFromLabels endArgs "autoClass5_left" "autoClass4_left" setClassLabels ;
 ```
 ```
 "autoClass4_left" setTargetClass ;
@@ -248,3 +253,4 @@ zeroGOff ;
 ```
 /ein/left/forth_commands
 ```
+
