@@ -242,5 +242,9 @@ zeroGOn ;
 zeroGOff ;
 ```
 # Get workspace detections to your external program, send commands to ein over a topic.
-
-
+```
+/ein_left/state
+```
+```
+/ein/left/forth_commands
+```
