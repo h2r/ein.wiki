@@ -1,5 +1,8 @@
 # Program Data
 
+## Internal Data
+
+## ROS Topics
 
 # Commands
 
