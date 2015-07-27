@@ -1,0 +1,29 @@
+# Arm Buttons
+
+Pressing the arrow button on the arm clears the call stack.
+
+Pressing the dial button toggles in and out of zero g mode.
+
+Pressing the Rethink button pushes an EePoseWord of the current end effector location onto the stack.
+
+These three buttons can be used together gather a series of poses which can go on to be used as grasp annotations, scan points, or movements.
+
+
+# 3d Grasp and Placement Points
+```
+start3dGraspAnnotation ;
+```
+
+```
+add3dGrasp add3dGraspPoseWord
+```
+
+```
+addPlaceOverPoint ;
+addPlaceUnderPoint ;
+```
+
+```
+save3dGrasps ; 
+writeFocusedClass ;
+```
