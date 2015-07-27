@@ -15,7 +15,8 @@ start3dGraspAnnotation ;
 ```
 
 ```
-add3dGrasp add3dGraspPoseWord
+add3dGrasp ;
+<EePoseWord> add3dGraspPoseWord ;
 ```
 
 ```
