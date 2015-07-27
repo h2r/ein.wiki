@@ -27,3 +27,16 @@ addPlaceUnderPoint ;
 save3dGrasps ; 
 writeFocusedClass ;
 ```
+
+# Pick Commands
+
+```
+"brownMug" deliverObject ;
+-17 "table3" "brownMug" moveObjectToObjectByAmount ;
+```
+
+## Pick Mode
+
+## Place Mode
+
+## Grasp Mode
