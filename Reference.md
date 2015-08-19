@@ -21,7 +21,9 @@
 ## Pick and Place
 
 ## Bandits
-
+```
+"blueBowl" setTargetClass setPickModeToLearningAlgorithmC ;
+```
 
 # Old
 
