@@ -6,6 +6,10 @@
 
 ## Data Stream
 
+```
+<> <> <> <> <> <> setSisFlags ;
+```
+
 # Commands
 
 ## Movement
