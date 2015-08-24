@@ -6,5 +6,5 @@ Other pages provide specific examples or topics of interest.
 ## Pages
 * [Tutorial](https://github.com/h2r/ein/wiki/Tutorial)
 * [Arm Buttons and Annotation](https://github.com/h2r/ein/wiki/Arm-Buttons-and-Annotation)
-* [Unattended Behaviors](https://github.com/h2r/ein/wiki/Unattended-Behavior)
+* [Unattended Behavior](https://github.com/h2r/ein/wiki/Unattended-Behavior)
 * [Reference](https://github.com/h2r/ein/wiki/Reference)
