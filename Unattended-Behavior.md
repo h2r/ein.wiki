@@ -7,3 +7,8 @@ A basic unattended behavior is mapping the environment, finding known objects, a
 ```
 mapAndPickL ;
 ```
+
+```
+1 setRandomPositionAfterPick ;
+0 setRandomPositionAfterPick ;
+```
