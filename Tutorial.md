@@ -206,8 +206,7 @@ integrateImageStreamBufferCrops ;
 ```
 Wait for populateStreamBuffers to complete successfully before moving to integrateImageStreamBufferCrops 
 
-After scanning all objects, for each class (in one line)
-
+Alternatively, you can do the three operations above in one line  per class as follows:
 ```
 integrateImageStreamBufferCrops populateStreamBuffers "class" setTargetClass ;
 ```
