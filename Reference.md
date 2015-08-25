@@ -19,6 +19,11 @@
 ## Mapping
 
 ## Pick and Place
+You can adjust the force exerted by the parallel gripper to determine closure.
+The argument is a number between 0 and 100, see Rethink docs for more info.
+```
+50 setGripperMovingForce ;
+```
 
 ## Bandits
 ```
