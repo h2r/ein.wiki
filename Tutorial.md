@@ -194,6 +194,12 @@ or
 For scanObjectStreamWaypoints3d, poses are interpreted as grasp annotations.
 For scanObjectStreamWaypointsIR, poses are interpreted as heights and base points for IR scanning.
 
+object folders will be generated in
+```
+(data_dir)/objects
+```
+and named according to the time at which they were created, the robot serial number, and the arm of the robot that scanned it. You can change the name of the folder to whatever you want, but you must reload the labels after renaming.
+
 # Process raw data of each collected class.
 ```
 endArgs "autoClass5_left" "autoClass4_left" setClassLabels ;
