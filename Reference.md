@@ -21,6 +21,12 @@ Labels and images will be saved to the stream.
 
 ## Scanning
 
+The stream images are subsampled with a probability which is expected to result in a fixed number of classification crops per class. That fixed number is specified by issuing:
+```
+400 setExpectedCropsToStream ;
+```
+but sampling is used, so the final number of crops will differ by some amount.
+
 ## Mapping
 
 ## Pick and Place
