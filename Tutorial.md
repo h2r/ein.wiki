@@ -176,18 +176,24 @@ To view the current classes, issue:
 printClassLabels ;
 ```
 
-## Crane Grasp Annotated Quick Scans
+## Scans
+Scanning consumes EePoseWords from the stack. See [Arm Buttons and Annotation](https://github.com/h2r/ein/wiki/Arm-Buttons-and-Annotation) for details on how to put pose words on the stack. Running
+```
+pauseStackExecution pushCurrentPose ;
+```
+is one way.
+The consumed poses are
+interpreted differently depending upon which of the two scans are performed:
+```
+<EePoseWord> <EePoseWord> scanObjectStreamWaypoints3d ;
+```
+or
+```
+<EePoseWord> <EePoseWord> scanObjectStreamWaypointsIR ;
+```
+For scanObjectStreamWaypoints3d, poses are interpreted as grasp annotations.
+For scanObjectStreamWaypointsIR, poses are interpreted as heights and base points for IR scanning.
 
-Run this command:
-```
-scanObjectStreamAnnotated 1 changeToHeight assumeBeeHome ;
-```
-Lower the gripper to the annotated scan. When complete, hit 'y'. 
-
-## Un-Annotated Full Scan
-```
-scanObjectStream 1 changeToHeight assumeBeeHome ;
-```
 # Process raw data of each collected class.
 ```
 endArgs "autoClass5_left" "autoClass4_left" setClassLabels ;
