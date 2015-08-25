@@ -9,7 +9,7 @@ Pressing the Rethink button pushes an EePoseWord of the current end effector loc
 pushCurrentPose ;
 ```
 
-These three buttons can be used together gather a series of poses which can go on to be used as grasp annotations, scan points, or movements.
+These three buttons can be used together to gather a series of poses which can be used as grasp annotations, scan points, or movements waypoints.
 
 
 # 3d Grasp and Placement Points
