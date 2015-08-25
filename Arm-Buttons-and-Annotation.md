@@ -4,7 +4,10 @@ Pressing the arrow button on the arm clears the call stack.
 
 Pressing the dial button toggles in and out of zero g mode.
 
-Pressing the Rethink button pushes an EePoseWord of the current end effector location onto the stack.
+Pressing the Rethink button pushes an EePoseWord of the current end effector location onto the stack. To push the current pose from the command line, use
+```
+pushCurrentPose ;
+```
 
 These three buttons can be used together gather a series of poses which can go on to be used as grasp annotations, scan points, or movements.
 
