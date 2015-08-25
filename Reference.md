@@ -26,17 +26,30 @@ The argument is a number between 0 and 100, see Rethink docs for more info.
 ```
 
 ## Bandits
+
 Bandit learning happens during picks when the learning mode is set appropriately. 
 ```
-"blueBowl" setTargetClass setPickModeToLearningAlgorithmC ;
+setPickModeToLearningAlgorithmC ;
 ```
-You can choose how
-to do those picks, two ways being:
+
+You can choose how to do those picks, three ways being:
 ```
 mapAndPickL ;
 pickFocusedClass ;
+focusedGraspLearning ;
 ```
 
+Having just scanned some objects with scanObjectStreamWaypointsIR, issue
+```
+setPickModeToLearningAlgorithmC "ir_redLetter" setTargetClass 1 changeToHeight assumeBeeHome endArgs "ir_redLetter" "ir_blueBowl" setClassLabels ;
+```
+
+When the arm settles, position the object, in this case "ir_redLetter", under the end effector. Run
+```
+focusedGraspLearning ;
+```
+
+and the arm will pick that object in a loop, terminating when the algorithm indicates.
 
 # Old
 
