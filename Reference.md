@@ -50,6 +50,14 @@ focusedGraspLearning ;
 ```
 
 and the arm will pick that object in a loop, terminating when the algorithm indicates.
+```
+setPickModeToStaticMarginals loadPriorGraspMemoryUniform ;
+```
+changes the marginals to a uniform distribution over the top 10 grasps from the analytic prior and sets the pick mode to sample from this distribution, not modifying it in the process.
+```
+setPickModeToLearningSampling loadPriorGraspMemoryAnalytic ;
+```
+calculates the analytic prior and sets picks to perform Thompson sampling starting from from there.
 
 # Old
 
