@@ -26,9 +26,17 @@ The argument is a number between 0 and 100, see Rethink docs for more info.
 ```
 
 ## Bandits
+Bandit learning happens during picks when the learning mode is set appropriately. 
 ```
 "blueBowl" setTargetClass setPickModeToLearningAlgorithmC ;
 ```
+You can choose how
+to do those picks, two ways being:
+```
+mapAndPickL ;
+pickFocusedClass ;
+```
+
 
 # Old
 
