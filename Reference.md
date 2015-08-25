@@ -9,6 +9,11 @@
 ```
 <> <> <> <> <> <> setSisFlags ;
 ```
+To save images and results of picks, issue:
+```
+1 setStreamPicks enableDiskStreaming ;
+```
+Labels and images will be saved to the stream.
 
 # Commands
 
