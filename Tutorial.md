@@ -199,6 +199,9 @@ For scanObjectStreamWaypointsIR, poses are interpreted as heights and base point
 endArgs "autoClass5_left" "autoClass4_left" setClassLabels ;
 "autoClass4_left" setTargetClass ;
 populateStreamBuffers ;
+```
+After this operation completes (ein will return from being frozen) run: 
+```
 integrateImageStreamBufferCrops ;
 ```
 Wait for populateStreamBuffers to complete successfully before moving to integrateImageStreamBufferCrops 
