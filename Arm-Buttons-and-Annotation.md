@@ -48,7 +48,7 @@ writeFocusedClass ;
 # Scanning
 
 ```
-<EePoseWord> <EePoseWord> scanObjectStreamWaypoints ;
+<EePoseWord> <EePoseWord> scanObjectStreamWaypointsIR ;
 <EePoseWord> <EePoseWord> scanObjectStreamWaypoints3d ;
 ```
 
