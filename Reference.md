@@ -27,6 +27,12 @@ The stream images are subsampled with a probability which is expected to result 
 ```
 but sampling is used, so the final number of crops will differ by some amount.
 
+To keep the robot from trying to center the object at the beginning of a scan, issue:
+```
+setScanModeNotCentered ;
+(default is setScanModeCentered)
+```
+
 ## Mapping
 
 ## Pick and Place
