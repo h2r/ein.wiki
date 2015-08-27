@@ -42,6 +42,11 @@ The argument is a number between 0 and 100, see Rethink docs for more info.
 50 setGripperMovingForce ;
 ```
 
+You can annotate a 2D grasp by issuing:
+```
+drawMapRegisters 10 10 2 0 annotate2dGrasp ;
+```
+
 ## Bandits
 
 Bandit learning happens during picks when the learning mode is set appropriately. 
