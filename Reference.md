@@ -47,6 +47,22 @@ You can annotate a 2D grasp by issuing:
 drawMapRegisters 10 10 2 0 annotate2dGrasp ;
 ```
 
+Pick up a medicine bottle on its side from crane position. Go to a safe Z coordinate and issue
+```
+turnAboutY ;
+```
+To rotate ninety degrees about the Y axis. 
+
+Warning: Don't set stiffness back too low, it could be dangerous.
+Position the arm above a pedestal so that the bottle is positioned above the pedestal but the arm will miss the pedestal as Z decreases and the arm descends. Issue 
+```
+pressAndRelease 100 setStiffness ;
+```
+and the arm will slowly lower, sense when the path is blocked, set the position to the blocked position, rise to release spring tension, return to the flush position, release, and back away. Move to a safe distance and issue
+```
+unTurnAboutY ;
+```
+
 ## Bandits
 
 Bandit learning happens during picks when the learning mode is set appropriately. 
