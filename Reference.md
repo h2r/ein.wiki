@@ -53,10 +53,9 @@ turnAboutY ;
 ```
 To rotate ninety degrees about the Y axis. 
 
-Warning: Don't set stiffness back too low, it could be dangerous.
 Position the arm above a pedestal so that the bottle is positioned above the pedestal but the arm will miss the pedestal as Z decreases and the arm descends. Issue 
 ```
-pressAndRelease 100 setStiffness ;
+pressAndRelease ;
 ```
 and the arm will slowly lower, sense when the path is blocked, set the position to the blocked position, rise to release spring tension, return to the flush position, release, and back away. Move to a safe distance and issue
 ```
