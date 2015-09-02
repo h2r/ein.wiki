@@ -62,6 +62,11 @@ and the arm will slowly lower, sense when the path is blocked, set the position 
 unTurnAboutY ;
 ```
 
+```
+1 setMapAutoPick ;
+5 setMapServoMode ;
+```
+
 ## Bandits
 
 Bandit learning happens during picks when the learning mode is set appropriately. 
