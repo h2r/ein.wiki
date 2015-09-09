@@ -34,6 +34,10 @@ setScanModeNotCentered ;
 ```
 
 ## Mapping
+Blue boxes too large? Are there not enough blue boxes? Try adjusting the "Canny Thresholds":
+```
+30 35 setTrackbarLoHi ;
+```
 
 ## Pick and Place
 You can adjust the force exerted by the parallel gripper to determine closure.
