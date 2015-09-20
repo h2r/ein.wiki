@@ -18,6 +18,10 @@ Labels and images will be saved to the stream.
 # Commands
 
 ## Movement
+```
+0.5 setSpeed ;
+0.01 setGridSize ;
+```
 
 ## Scanning
 
