@@ -21,7 +21,7 @@ Labels and images will be saved to the stream.
 ```
 0.5 setSpeed ;
 0.01 setGridSize ;
-0.6 -0.47 -0.017 0 1 0 0 moveToEEPose ; << right arm
+0.6 -0.47 -0.017 0 1 0 0 moveToEEPose ; << right arm, x y z qx qy qz qw
 ```
 
 ## Scanning
