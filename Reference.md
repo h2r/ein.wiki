@@ -122,6 +122,13 @@ Outer Lights: left_itb_light_outer, right_itb_light_outer, torso_left_itb_light_
 0 "left_itb_light_inner" digitalIOCommand ;
 ```
 ## Halo Lights
+Issue
+```
+50.0 setRedHalo ;
+50.0 setGreenHalo ;
+```
+
+with a value between 0.0 and 100.0 to control the red and green channels.
 
 ## Sonar Lights
 Use the instructions from the Rethink API page to determine the UInt16 to send, and issue
@@ -145,8 +152,6 @@ the main loop will turn over fast enough. Issue
 bringUpAllNonessentialSystems ;
 ```
 to undo.
-
-Read the detail 
 
 # Old
 
