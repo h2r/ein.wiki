@@ -110,6 +110,18 @@ setPickModeToLearningSampling loadPriorGraspMemoryAnalytic ;
 ```
 calculates the analytic prior and sets picks to perform Thompson sampling starting from from there.
 
+## Gripper Buttons
+Long button closes, circle button opens.
+
+## Lights
+0 and 1 enable and disable, choose from 
+left_itb_light_inner, right_itb_light_inner, torso_left_itb_light_inner, torso_right_itb_light_inner
+Outer Lights: left_itb_light_outer, right_itb_light_outer, torso_left_itb_light_outer, torso_right_itb_light_outer and issue:
+```
+1 "left_itb_light_inner" digitalIOCommand ;
+0 "left_itb_light_inner" digitalIOCommand ;
+```
+
 # Old
 
 Ein
