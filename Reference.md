@@ -136,12 +136,16 @@ Use the instructions from the Rethink API page to determine the UInt16 to send, 
 4095 setSonarLed ;
 0 setSonarLed ;
 ```
-Or issue 
+Setting to 0 reverts to automatic control. Or issue 
 ```
 0 8 switchSonarLed ;
 1 8 switchSonarLed ;
 ```
 to turn the eighth led (numbered 0 through 11) on or off.
+To force all lights off, issue
+```
+0 0 switchSonarLed 0 setSonarLed ;
+```
 
 If all systems are up, the message won't be published fast enough to make the lights stay on. But if you issue
 ```
