@@ -113,7 +113,7 @@ calculates the analytic prior and sets picks to perform Thompson sampling starti
 ## Gripper Buttons
 Long button closes, circle button opens.
 
-## Lights
+## ITB Lights
 0 and 1 enable and disable, choose from 
 left_itb_light_inner, right_itb_light_inner, torso_left_itb_light_inner, torso_right_itb_light_inner
 Outer Lights: left_itb_light_outer, right_itb_light_outer, torso_left_itb_light_outer, torso_right_itb_light_outer and issue:
@@ -121,6 +121,32 @@ Outer Lights: left_itb_light_outer, right_itb_light_outer, torso_left_itb_light_
 1 "left_itb_light_inner" digitalIOCommand ;
 0 "left_itb_light_inner" digitalIOCommand ;
 ```
+## Halo Lights
+
+## Sonar Lights
+Use the instructions from the Rethink API page to determine the UInt16 to send, and issue
+```
+4095 setSonarLed ;
+0 setSonarLed ;
+```
+Or issue 
+```
+0 8 switchSonarLed ;
+1 8 switchSonarLed ;
+```
+to turn the eighth led (numbered 0 through 11) on or off.
+
+If all systems are up, the message won't be published fast enough to make the lights stay on. But if you issue
+```
+shutdownToSensorsAndMovement ;
+```
+the main loop will turn over fast enough. Issue
+```
+bringUpAllNonessentialSystems ;
+```
+to undo.
+
+Read the detail 
 
 # Old
 
