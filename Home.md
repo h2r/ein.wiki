@@ -15,3 +15,4 @@ Other pages provide specific examples or topics of interest.
 * [Unattended Behavior](https://github.com/h2r/ein/wiki/Unattended-Behavior)
 * [Reference](https://github.com/h2r/ein/wiki/Reference)
 * [Sequences](https://github.com/h2r/ein/wiki/Sequences)
+* [History](https://github.com/h2r/ein/wiki/History)
