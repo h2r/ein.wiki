@@ -1,4 +1,8 @@
-Most of these sequences can be repeated or modified to have special behavior when looped, like advancing while sweeping.
+These sequences are stored in ein/back/wiki.back and can be loaded by issuing
+
+```
+import wiki
+```
 
 ## Sweeping
 
@@ -92,12 +96,93 @@ Most of these sequences can be repeated or modified to have special behavior whe
 
 ## Blinking Lights
 ```
-0.5 waitForSeconds 0 setSonarLed 0.5 waitForSeconds 4095 setSonarLed ;
-```
-```
-0 11 switchSonarLed 0.25 waitForSeconds 0 10 switchSonarLed 0.25 waitForSeconds 0 9 switchSonarLed 0.25 waitForSeconds 0 8 switchSonarLed 1 11 switchSonarLed 0.05 waitForSeconds 0 7 switchSonarLed 1 10 switchSonarLed 0.05 waitForSeconds 0 6 switchSonarLed 1 9 switchSonarLed 0.05 waitForSeconds 0 5 switchSonarLed 1 8 switchSonarLed 0.05 waitForSeconds 0 4 switchSonarLed 1 7 switchSonarLed 0.05 waitForSeconds 0 3 switchSonarLed 1 6 switchSonarLed 0.05 waitForSeconds 0 2 switchSonarLed 1 5 switchSonarLed 0.05 waitForSeconds 0 1 switchSonarLed 1 4 switchSonarLed 0.05 waitForSeconds 0 0 switchSonarLed 1 3 switchSonarLed 0.05 waitForSeconds 1 2 switchSonarLed 0.25 waitForSeconds 1 1 switchSonarLed 0.25 waitForSeconds 1 0 switchSonarLed 0.25 waitForSeconds ;
+20 "blink_times" store
+0.5 "blink_deltaT" store
+(
+  (
+    blink_deltaT waitForSeconds 
+    4095 setSonarLed
+    blink_deltaT waitForSeconds 
+    0 setSonarLed 
+  ) blink_times replicateWord
+) "blink_sonar_times" store
+
+0.25 "blink_easeT" store
+0.05 "blink_swoopT" store
+(
+  blink_easeT waitForSeconds 
+  1 0 switchSonarLed 
+
+  blink_easeT waitForSeconds 
+  1 1 switchSonarLed 
+
+  blink_easeT waitForSeconds
+  1 2 switchSonarLed 
+
+  0 "blink_x" store
+  (
+    blink_swoopT waitForSeconds 
+    0 blink_x switchSonarLed
+    1  blink_x 3 + castToInteger switchSonarLed
+    blink_x 1 + castToInteger "blink_x" store 
+  ) 9 replicateWord 
+
+  blink_easeT waitForSeconds 
+  0 9 switchSonarLed 
+
+  blink_easeT waitForSeconds 
+  0 10 switchSonarLed 
+
+  blink_easeT waitForSeconds
+  0 11 switchSonarLed 
+
+) "blink_sonar_swoop" store
+
+1.0 "blink_scale" store
+(
+  1 "left_itb_light_inner" digitalIOCommand
+  1 "right_itb_light_inner" digitalIOCommand
+  0.5 blink_scale * waitForSeconds 
+
+  1 "left_itb_light_outer" digitalIOCommand 
+  1 "right_itb_light_outer" digitalIOCommand 
+  0.5 blink_scale * waitForSeconds 
+
+  0 "left_itb_light_inner" digitalIOCommand 
+  0 "right_itb_light_inner" digitalIOCommand 
+  0.5 blink_scale * waitForSeconds 
+
+  0 "left_itb_light_outer" digitalIOCommand 
+  0 "right_itb_light_outer" digitalIOCommand 
+
+  1.0 blink_scale * waitForSeconds 
+
+) "blink_arms" store
+
+(
+  5 "blink_times" store
+  0.05 "blink_deltaT" store
+  blink_sonar_times
+
+  0.25 "blink_easeT" store
+  0.05 "blink_swoopT" store
+  ( blink_sonar_swoop ) 1 replicateWord
+
+  0.05 "blink_easeT" store 
+  0.01 "blink_swoopT" store
+  ( blink_sonar_swoop ) 3 replicateWord
+
+  1.0 "blink_scale" store
+  ( blink_arms ) 1 replicateWord
+  0.5 "blink_scale" store
+  ( blink_arms ) 2 replicateWord
+  0.25 "blink_scale" store
+  ( blink_arms ) 4 replicateWord
+  0.05 "blink_scale" store
+  ( blink_arms ) 5 replicateWord
+) "blink_lightshow" store
 ```
 
 ```
-0.5 waitForSeconds 0 "left_itb_light_outer" digitalIOCommand 0.5 waitForSeconds 0 "left_itb_light_inner" digitalIOCommand 0.5 waitForSeconds 1 "left_itb_light_outer" digitalIOCommand 0.5 waitForSeconds 1 "left_itb_light_inner" digitalIOCommand ;
+blink_lightshow
 ```
