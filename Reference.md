@@ -21,7 +21,8 @@ Labels and images will be saved to the stream.
 ```
 0.5 setSpeed 
 0.01 setGridSize
-0.6 -0.47 -0.017 0 1 0 0 moveToEEPose << right arm, x y z qx qy qz qw
+0.6 -0.47 -0.017 0 1 0 0 moveToEEPose 
+(right arm, x y z qx qy qz qw)
 ```
 
 ## Scanning
@@ -83,33 +84,33 @@ unTurnAboutY
 
 Bandit learning happens during picks when the learning mode is set appropriately. 
 ```
-setPickModeToLearningAlgorithmC ;
+setPickModeToLearningAlgorithmC
 ```
 
 You can choose how to do those picks, three ways being:
 ```
-mapAndPickL ;
-pickFocusedClass ;
-focusedGraspLearning ;
+mapAndPickL
+pickFocusedClass
+focusedGraspLearning
 ```
 
 Having just scanned some objects with scanObjectStreamWaypointsIR, issue
 ```
-setPickModeToLearningAlgorithmC "ir_redLetter" setTargetClass 1 changeToHeight assumeBeeHome endArgs "ir_redLetter" "ir_blueBowl" setClassLabels ;
+endArgs "ir_redLetter" "ir_blueBowl" setClassLabels assumeBeeHome 1 changeToHeight "ir_redLetter" setTargetClass setPickModeToLearningAlgorithmC
 ```
 
 When the arm settles, position the object, in this case "ir_redLetter", under the end effector. Run
 ```
-focusedGraspLearning ;
+focusedGraspLearning
 ```
 
 and the arm will pick that object in a loop, terminating when the algorithm indicates.
 ```
-setPickModeToStaticMarginals loadPriorGraspMemoryUniform ;
+loadPriorGraspMemoryUniform setPickModeToStaticMarginals
 ```
 changes the marginals to a uniform distribution over the top 10 grasps from the analytic prior and sets the pick mode to sample from this distribution, not modifying it in the process.
 ```
-setPickModeToLearningSampling loadPriorGraspMemoryAnalytic ;
+loadPriorGraspMemoryAnalytic setPickModeToLearningSampling
 ```
 calculates the analytic prior and sets picks to perform Thompson sampling starting from from there.
 
@@ -121,14 +122,14 @@ Long button closes, circle button opens.
 left_itb_light_inner, right_itb_light_inner, torso_left_itb_light_inner, torso_right_itb_light_inner
 Outer Lights: left_itb_light_outer, right_itb_light_outer, torso_left_itb_light_outer, torso_right_itb_light_outer and issue:
 ```
-1 "left_itb_light_inner" digitalIOCommand ;
-0 "left_itb_light_inner" digitalIOCommand ;
+1 "left_itb_light_inner" digitalIOCommand
+0 "left_itb_light_inner" digitalIOCommand
 ```
 ## Halo Lights
 Issue
 ```
-50.0 setRedHalo ;
-50.0 setGreenHalo ;
+50.0 setRedHalo
+50.0 setGreenHalo
 ```
 
 with a value between 0.0 and 100.0 to control the red and green channels.
@@ -136,27 +137,27 @@ with a value between 0.0 and 100.0 to control the red and green channels.
 ## Sonar Lights
 Use the instructions from the Rethink API page to determine the UInt16 to send, and issue
 ```
-4095 setSonarLed ;
-0 setSonarLed ;
+4095 setSonarLed
+0 setSonarLed
 ```
 Setting to 0 reverts to automatic control. Or issue 
 ```
-0 8 switchSonarLed ;
-1 8 switchSonarLed ;
+0 8 switchSonarLed
+1 8 switchSonarLed
 ```
 to turn the eighth led (numbered 0 through 11) on or off.
 To force all lights off, issue
 ```
-0 0 switchSonarLed 0 setSonarLed ;
+0 0 switchSonarLed 0 setSonarLed
 ```
 
 If all systems are up, the message won't be published fast enough to make the lights stay on. But if you issue
 ```
-shutdownToSensorsAndMovement ;
+shutdownToSensorsAndMovement
 ```
 the main loop will turn over fast enough. Issue
 ```
-bringUpAllNonessentialSystems ;
+bringUpAllNonessentialSystems
 ```
 to undo.
 
