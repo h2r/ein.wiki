@@ -4,17 +4,6 @@
 
 ## ROS Topics
 
-## Data Stream
-
-```
-<> <> <> <> <> <> setSisFlags
-```
-To save images and results of picks, issue:
-```
-enableDiskStreaming 1 setStreamPicks
-```
-Labels and images will be saved to the stream.
-
 # Commands
 
 ## Movement
@@ -52,6 +41,7 @@ Advanced features for mapping
 ```
 
 ## Pick and Place
+
 You can adjust the force exerted by the parallel gripper to determine closure.
 The argument is a number between 0 and 100, see Rethink docs for more info.
 ```
@@ -78,6 +68,18 @@ and the arm will slowly lower, sense when the path is blocked, set the position 
 Move to a safe distance and issue
 ```
 unTurnAboutY
+```
+## Data Stream
+```
+<> <> <> <> <> <> setSisFlags
+```
+To save images and results of picks, issue:
+```
+enableDiskStreaming 1 setStreamPicks
+```
+Labels and images will be saved to the stream. To turn pick streaming off, issue:
+```
+disableDiskStreaming 0 setStreamPicks
 ```
 
 ## Bandits
