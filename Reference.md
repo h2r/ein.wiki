@@ -7,11 +7,11 @@
 ## Data Stream
 
 ```
-<> <> <> <> <> <> setSisFlags ;
+<> <> <> <> <> <> setSisFlags
 ```
 To save images and results of picks, issue:
 ```
-1 setStreamPicks enableDiskStreaming ;
+enableDiskStreaming 1 setStreamPicks
 ```
 Labels and images will be saved to the stream.
 
@@ -19,61 +19,64 @@ Labels and images will be saved to the stream.
 
 ## Movement
 ```
-0.5 setSpeed ;
-0.01 setGridSize ;
-0.6 -0.47 -0.017 0 1 0 0 moveToEEPose ; << right arm, x y z qx qy qz qw
+0.5 setSpeed 
+0.01 setGridSize
+0.6 -0.47 -0.017 0 1 0 0 moveToEEPose << right arm, x y z qx qy qz qw
 ```
 
 ## Scanning
 
 The stream images are subsampled with a probability which is expected to result in a fixed number of classification crops per class. That fixed number is specified by issuing:
 ```
-400 setExpectedCropsToStream ;
+400 setExpectedCropsToStream
 ```
 but sampling is used, so the final number of crops will differ by some amount.
 
 To keep the robot from trying to center the object at the beginning of a scan, issue:
 ```
-setScanModeNotCentered ;
+setScanModeNotCentered 
 (default is setScanModeCentered)
 ```
 
 ## Mapping
 Blue boxes too large? Are there not enough blue boxes? Try adjusting the "Canny Thresholds":
 ```
-30 35 setTrackbarLoHi ;
+30 35 setTrackbarLoHi
+```
+
+Advanced features for mapping
+```
+1 setMapAutoPick 
+5 setMapServoMode 
 ```
 
 ## Pick and Place
 You can adjust the force exerted by the parallel gripper to determine closure.
 The argument is a number between 0 and 100, see Rethink docs for more info.
 ```
-50 setGripperMovingForce ;
+50 setGripperMovingForce
 ```
 
 You can annotate a 2D grasp by issuing:
 ```
-drawMapRegisters 10 10 2 0 annotate2dGrasp ;
+10 10 2 0 annotate2dGrasp drawMapRegisters
 ```
 
 Pick up a medicine bottle on its side from crane position. Go to a safe Z coordinate and issue
 ```
-turnAboutY ;
+turnAboutY
 ```
-To rotate ninety degrees about the Y axis. 
+To rotate ninety degrees about the end effector's Y axis. 
 
 Position the arm above a pedestal so that the bottle is positioned above the pedestal but the arm will miss the pedestal as Z decreases and the arm descends. Issue 
 ```
-pressAndRelease ;
+pressAndRelease
 ```
-and the arm will slowly lower, sense when the path is blocked, set the position to the blocked position, rise to release spring tension, return to the flush position, release, and back away. Move to a safe distance and issue
-```
-unTurnAboutY ;
-```
+and the arm will slowly lower, sense when the path is blocked, set the position to the blocked position, rise to release spring tension, return to the flush position, release, and back away. 
 
+Move to a safe distance and issue
 ```
-1 setMapAutoPick ;
-5 setMapServoMode ;
+unTurnAboutY
 ```
 
 ## Bandits
