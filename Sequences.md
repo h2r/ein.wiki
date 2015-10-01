@@ -1,11 +1,15 @@
 These sequences are stored in ein/back/wiki.back and can be loaded by issuing
 
 ```
-import wiki
+"wiki" import
 ```
 
 ## Sweeping
-
+After importing, try
+```
+sweep_windup waitUntilAtCurrentPosition sweep_noadvance waitUntilAtCurrentPosition sweep_unwind
+```
+Here is some of wiki.back:
 ```
 ( 
   ( 
@@ -95,6 +99,12 @@ import wiki
 ```
 
 ## Blinking Lights
+After running import, try
+```
+blink_lightshow
+```
+Here is some of wiki.back:
+
 ```
 20 "blink_times" store
 0.5 "blink_deltaT" store
@@ -183,6 +193,4 @@ import wiki
 ) "blink_lightshow" store
 ```
 
-```
-blink_lightshow
-```
+
