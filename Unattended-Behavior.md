@@ -5,14 +5,23 @@ What we really want to do is leave the robot alone for long periods of time whil
 A basic unattended behavior is mapping the environment, finding known objects, and trying to pick them.
 
 ```
-createCachedClassifierFromClassLabels endArgs "kr_dash2" setClassLabels ;
-mapAndPickL ;
-1 setRandomPositionAfterPick ;
-0 setRandomPositionAfterPick ;
+endArgs "kr_dash2" setClassLabels createCachedClassifierFromClassLabels 
+
+mapAndPickL
+
+1 setRandomPositionAfterPick
+0 setRandomPositionAfterPick
 ```
 
 It is nice to close the gripper automatically during grasps when an effort is sensed, rather than rely on height or the range finder:
 ```
-1 setSnapToFlushGrasp ;
-0 setSnapToFlushGrasp ;
+1 setSnapToFlushGrasp
+0 setSnapToFlushGrasp
 ```
+
+To save images directly above pick attempt, issue
+```
+enableDiskStreaming 1 setStreamPicks
+disableDiskStreaming 0 setStreamPicks
+```
+See [Reference](https://github.com/h2r/ein/wiki/Reference) for more details about streaming.
