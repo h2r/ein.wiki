@@ -1,8 +1,6 @@
-Starting in Ein Beta 0.1, the order of commands has been reversed to make sequences easier for humans to parse.
+Notice: Starting in Ein 0.1b, the order of commands has been reversed to make sequences easier for humans to parse.
 
 If you see a sequence of commands ending in a semicolon, you will need to reverse its order, except for arguments, which still come to the left of their calling words.
-
-Sequences starting with a semicolon are in the proper order. The semicolon need not be included any longer.
 
 This notice will be removed when all sequences have been updated. 
 
