@@ -70,9 +70,7 @@ Move to a safe distance and issue
 unTurnAboutY
 ```
 ## Data Stream
-```
-<> <> <> <> <> <> setSisFlags
-```
+
 To save images and results of picks, issue:
 ```
 enableDiskStreaming 1 setStreamPicks
