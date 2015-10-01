@@ -103,6 +103,11 @@ After running import, try
 ```
 blink_lightshow
 ```
+or 
+```
+( blink_arms 4 "blink_times" store 0.05 "blink_deltaT" store blink_sonar_times ) 10 replicateWord
+```
+
 Here is some of wiki.back:
 
 ```
