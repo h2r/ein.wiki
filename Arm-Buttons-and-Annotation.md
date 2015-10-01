@@ -39,8 +39,8 @@ writeFocusedClass
 # Pick Commands
 
 ```
-"brownMug" deliverObject ;
--17 "table3" "brownMug" moveObjectToObjectByAmount ;
+"brownMug" deliverObject
+-17 "table3" "brownMug" moveObjectToObjectByAmount
 ```
 
 ## Pick Mode
