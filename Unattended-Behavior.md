@@ -19,6 +19,11 @@ It is nice to close the gripper automatically during grasps when an effort is se
 0 setSnapToFlushGrasp
 ```
 
+This command sets ein to use single-shot classification instead of histogram classification. If you are using a single classifier, this makes sense to use. 
+```
+1 setMapServoMode
+```
+
 To save images directly above pick attempt, issue
 ```
 enableDiskStreaming 1 setStreamPicks
