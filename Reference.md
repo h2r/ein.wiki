@@ -11,7 +11,7 @@
 0.5 setSpeed 
 0.01 setGridSize
 0.6 -0.47 -0.017 0 1 0 0 moveToEEPose 
-(right arm, x y z qx qy qz qw)
+/* right arm, x y z qx qy qz qw */
 ```
 
 ## Scanning
@@ -25,7 +25,7 @@ but sampling is used, so the final number of crops will differ by some amount.
 To keep the robot from trying to center the object at the beginning of a scan, issue:
 ```
 setScanModeNotCentered 
-(default is setScanModeCentered)
+/* default is setScanModeCentered */
 ```
 
 ## Mapping
