@@ -4,11 +4,11 @@ What we really want to do is leave the robot alone for long periods of time whil
 
 A basic unattended behavior is mapping the environment, finding known objects, and trying to pick them.
 
+To pick objects with a single generic class, issue
 ```
 endArgs "kr_dash2" setClassLabels createCachedClassifierFromClassLabels 
-
 mapAndPickL
-
+```
 
 To change the replacement of objects, issue
 ```
