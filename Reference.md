@@ -1,9 +1,3 @@
-# Program Data
-
-## Internal Data
-
-## ROS Topics
-
 # Commands
 
 ## Movement
@@ -166,3 +160,10 @@ the main loop will turn over fast enough. Issue
 bringUpAllNonessentialSystems
 ```
 to undo.
+
+# Program Data
+
+## Internal Data
+
+## ROS Topics
+
