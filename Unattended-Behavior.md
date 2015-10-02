@@ -19,7 +19,7 @@ It is nice to close the gripper automatically during grasps when an effort is se
 0 setSnapToFlushGrasp
 ```
 
-This command sets ein to use single-shot classification instead of histogram classification. If you are using a single classifier, this makes sense to use. 
+If you are using a single classifier, it makes sense to use single-shot classification rather than histogram. To do this, issue this command: 
 ```
 1 setMapServoMode
 ```
