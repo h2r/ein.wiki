@@ -21,6 +21,8 @@ Check the repr in the repl after pushing the current eePose to get the createEEP
 
 These three buttons can be used together to gather a series of poses which can be used as grasp annotations, scan points, or movements waypoints.
 
+Using the repr in the repl, it is easy to save a set of collected poses to a compound word in a file. 
+
 
 # 3d Grasp and Placement Points
 Place the arm above the object to be annotated so that it is near the vanishing point. To register the pose of the object, issue
