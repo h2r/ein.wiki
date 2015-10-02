@@ -29,7 +29,13 @@ setScanModeNotCentered
 ```
 
 ## Mapping
-Blue boxes too large? Are there not enough blue boxes? Try adjusting the "Canny Thresholds":
+
+If  work, reset the map blue boxes and the map time stamps by issuing
+```
+clearMapForPatrol clearBlueBoxMemories mappingPatrol
+```
+
+Object viewer blue boxes too large? Are there not enough blue boxes? Try adjusting the "Canny Thresholds":
 ```
 30 35 setTrackbarLoHi
 ```
