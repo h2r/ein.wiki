@@ -8,11 +8,15 @@ Pressing the Rethink button pushes an EePoseWord of the current end effector loc
 ```
 pushCurrentPose
 ```
-You can also push a pose specified in the repl, this is left crane 1:
+You can also push a pose specified in the repl:
 ```
--0.015590 0.981296 0.710780 0.709046 -0.631526 -0.226613 -0.216967 createEEPose
 px py pz qx qy qz qw createEEPose
 ```
+This is left crane 1:
+```
+-0.015590 0.981296 0.710780 0.709046 -0.631526 -0.226613 -0.216967 createEEPose
+```
+
 Check the repr in the repl after pushing the current eePose to get the createEEPose command to push the current eePose.
 
 These three buttons can be used together to gather a series of poses which can be used as grasp annotations, scan points, or movements waypoints.
