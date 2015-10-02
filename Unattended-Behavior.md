@@ -9,28 +9,30 @@ endArgs "kr_dash2" setClassLabels createCachedClassifierFromClassLabels
 
 mapAndPickL
 
-1 setRandomPositionAfterPick
-0 setRandomPositionAfterPick
+
+To change the replacement of objects, issue
+```
+1 setRandomPositionAfterPick /* set to 0 to put it back where it was found, which is default */
 ```
 
 It is nice to close the gripper automatically during grasps when an effort is sensed, rather than rely on height or the range finder:
 ```
-1 setSnapToFlushGrasp
-0 setSnapToFlushGrasp
+1 setSnapToFlushGrasp /* set to 0 to use pre-set height, which is default */
 ```
 
-If you are using a single classifier, it makes sense to use single-shot classification rather than histogram. To do this, issue this command: 
+If you are using a single object class, it makes sense to use single-shot classification rather than histogram classification because it takes time and the answer will always be the same. To do this, issue this command: 
 ```
-1 setMapServoMode
+1 setMapServoMode /* set to 0 for default behavior */
 ```
+To pick immediately after pose estimation of each object during mappingPatrol rather than finishing pose estimation for the entire map before picking any objects, issue  
+```
+1 setMapAutoPick /* set to 0 for default behavior */
+```
+This substantially decreased the likelihood of messing up the pose of an object between pose detection and picking. 
 
-To set ein to pick as soon as its finished scanning an object, enter this:
+To save images directly above pick attempts, issue
 ```
-1 setMapAutoPick
-```
-To save images directly above pick attempt, issue
-```
-enableDiskStreaming 1 setStreamPicks
-disableDiskStreaming 0 setStreamPicks
+enableDiskStreaming 1 setStreamPicks /* on */
+disableDiskStreaming 0 setStreamPicks /* off */
 ```
 See [Reference](https://github.com/h2r/ein/wiki/Reference) for more details about streaming.
