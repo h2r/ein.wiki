@@ -24,6 +24,10 @@ If you are using a single classifier, it makes sense to use single-shot classifi
 1 setMapServoMode
 ```
 
+To set ein to pick as soon as its finished scanning an object, enter this:
+```
+1 setMapAutoPick
+```
 To save images directly above pick attempt, issue
 ```
 enableDiskStreaming 1 setStreamPicks
