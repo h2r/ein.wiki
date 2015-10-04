@@ -30,7 +30,7 @@ Place the arm above the object to be annotated so that it is near the vanishing 
 start3dGraspAnnotation
 ```
 
-After registration has finished, you an move the end effector to a point in space and issue any of
+After registration has finished, you can move the end effector to a point in space and issue any of
 ```
 add3dGrasp
 addPlaceOverPoint
