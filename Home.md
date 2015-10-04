@@ -6,6 +6,8 @@ Make sure to enable the robot while running Ein. If you don't, it will take a li
 rosrun baxter_tools enable_robot.py -e
 ```
 
+You can press the shoulder button to enable or disable Baxter.
+
 ## Pages
 * [Tutorial](https://github.com/h2r/ein/wiki/Tutorial)
 * [Arm Buttons and Annotation](https://github.com/h2r/ein/wiki/Arm-Buttons-and-Annotation)
