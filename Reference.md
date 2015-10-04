@@ -42,6 +42,16 @@ Advanced features for mapping
 
 ## Pick and Place
 
+By default, when the robot picks an object, it may hand it to you. In order to have the robot stop and hold the object after picking, issue
+
+```
+setPlaceModeToHold
+```
+Other options are
+```
+setPlaceModeToHand setPlaceModeToHold setPlaceModeToRegister setPlaceModeToShake
+```
+
 You can adjust the force exerted by the parallel gripper to determine closure.
 The argument is a number between 0 and 100, see Rethink docs for more info.
 ```
