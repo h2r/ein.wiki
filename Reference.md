@@ -117,6 +117,12 @@ calculates the analytic prior and sets picks to perform Thompson sampling starti
 ## Gripper Buttons
 Long button closes, circle button opens.
 
+## Arm Buttons
+Pressing the back arrow clears the stacks. Pressing the Rethink button pushes an eePose word for the current position onto the stack. Pushing the selector wheel toggles Ein's zero G mode so you can freely move the arm. If zero G mode is enabled, Ein will not move the arm, so make sure to disable it when you are done with it.
+
+## Shoulder Button
+Pressing the shoulder button will enable / disable the robot.
+
 ## ITB Lights
 0 and 1 enable and disable, choose from 
 left_itb_light_inner, right_itb_light_inner, torso_left_itb_light_inner, torso_right_itb_light_inner
