@@ -48,6 +48,15 @@ save3dGrasps
 writeFocusedClass
 ```
 
+To remove 3d grasps, delete or edit the yaml file in `objects/blueBowl/ein/3dGrasps`.
+
+## 2d Grasp Points
+You can annotate 2d grasps on the grasp memory grid, where coordinates are in centimeters:
+```
+3 3 3 0 annotate2dGrasp loadMarginalGraspMemory
+writeFocusedClass
+```
+
 # Pick Commands
 
 ```
