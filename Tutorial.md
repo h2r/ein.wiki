@@ -16,6 +16,29 @@ When ein starts, the arm it controls will move to a ready position in front of t
 
 When you issue a command through the repl you must end with a " ;", space followed by a semi-colon. If you do not leave a space, the semicolon will be parsed as part of the final word. All ein words begin with lower case and proceed with camel case as a general rule. Tab complete can reveal related words in the repl, and all words are listed with the repl starts. When you add a word, you must recompile and run ein once to generate the word list before starting the repl or tab complete will not recognize your new word.
 
+
+# Stock Calibration
+
+Especially if you never have, now would be a good time to run the arm calibration that Rethink provides. First make sure that there are no objects or obstructions, including tables and people, within Baxter's reach; calibration involves a wide range of arm movements and you don't want to damage anything.
+
+Next, run
+```
+rosrun baxter_tools calibrate_arm.py -l left
+```
+and reboot the robot. Then run
+```
+rosrun baxter_tools calibrate_arm.py -l right
+```
+and reboot the robot. Then run
+```
+rosrun baxter_tools tare.py -l left
+``` 
+and reboot the robot. Finally, run
+```
+rosrun baxter_tools tare.py -l right
+```
+and reboot the robot. If calibration was especially bad and movement jittery, perhaps after wrenching the arm when the cuff wasn't activated, this procedure may appear to have no effect. If so, put about 1 hour of fairly active, varied movement on the arm and repeat. A situation has been reported which improved only after 4 iterations and 4 hours with some space between. 
+
 # Basic Movement
 
 You can move the end effector in Cartesian coordinates using "wasdqe" when focused on a gui window (the main window requires focus on an interior element so if you encounter difficulty try another window like the Gradient Viewer or Object Viewer) or commands issues via the repl: 
@@ -268,24 +291,3 @@ zeroGOff ;
 /ein/left/forth_commands
 ```
 
-# Stock Calibration
-
-Especially if you never have, now would be a good time to run the arm calibration that Rethink provides. First make sure that there are no objects or obstructions, including tables and people, within Baxter's reach; calibration involves a wide range of arm movements and you don't want to damage anything.
-
-Next, run
-```
-rosrun baxter_tools calibrate_arm.py -l left
-```
-and reboot the robot. Then run
-```
-rosrun baxter_tools calibrate_arm.py -l right
-```
-and reboot the robot. Then run
-```
-rosrun baxter_tools tare.py -l left
-``` 
-and reboot the robot. Finally, run
-```
-rosrun baxter_tools tare.py -l right
-```
-and reboot the robot. If calibration was especially bad and movement jittery, perhaps after wrenching the arm when the cuff wasn't activated, this procedure may appear to have no effect. If so, put about 1 hour of fairly active, varied movement on the arm and repeat. A situation has been reported which improved only after 4 iterations and 4 hours with some space between. 
