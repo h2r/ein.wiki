@@ -43,22 +43,22 @@ and reboot the robot. If calibration was especially bad and movement jittery, pe
 
 You can move the end effector in Cartesian coordinates using "wasdqe" when focused on the "Commands" text box or commands issues via the repl: 
 ```
-xUp ;
-zDown ;
+xUp 
+zDown 
 ```
 These commands move the end effector by an increment which you can set. The default is 1cm or 0.01. You can reset to the default by issuing
 ```
-setMovementSpeedMoveFast ;
+setMovementSpeedMoveFast 
 ```
 Use tab complete to explore related setMovementSpeedMove* commands, and you can find these words in ein_movement.cpp. Next, you can change the orientation of the end effector by issuing 
 ```
-oXUp ;
+oXUp 
 ```
 and related commands, which rotates the end effector about the X axis in the positive direction. Shift + "wasdqe" in a gui window will do the same.
 
 Moving one increment at a time is tiresome, so try issuing
 ```
-xUp 5 replicateWord ;
+( xUp ) 5 replicateWord 
 ```
 This pushes 5 copies of xUp onto the stack and executes, resulting in a movement of 5 cm by default.
 
@@ -91,22 +91,22 @@ If the fence is not set sufficiently within the working area, ein will become di
 
 ## Table height.
 
-Ein assumes that there is a table inside the workspace, parallel to Baxter's xy plane and thus at a constant z-coordinate. You must set this height manually, and it must be set carefully if you require flush grasps. This is important to stay on top of because Baxter's sensor value can drift over a short period, so if flush grasps work one day they may miss a couple of days later.
+Ein assumes that there is a table inside the workspace, parallel to Baxter's xy plane and thus at a constant z-coordinate. You must set this height manually, and it must be set carefully if you require flush grasps.  Maintaining an accurate table height setting is important to stay on top of because Baxter's sensor value can drift over a short period, so if flush grasps work one day they may miss a couple of days later.
 
 To set the table height, drive the end effector so that the gripper is 1-3 cm above the table and issue
 ```
-setTable ;
+setTable 
 ```
 which should yield something like
 ```
 Looks like the table reading hasn't steadied for the wait of 2 .
   current, last, delta: 0.192946 0.1931 0.000154744
 ```
-repeated in ein's stdout. If you see zeros or spurious values, something is wrong. The values of 0.19 are the OPPOSITE of the z-coordinate of the table in Baxter's base frame. One is the current reading and the other is an average. The third number is the difference. If the difference is small, the average did not "catch up", so run it again, but if the end effector is stationary when you issue the command, it should run for enough iterations to stablize during one call. Note that the end effector position as reported by ein in the main window is NOT the coordinate of the tip of the gripper, but is about 10 cm behind the stock parallel gripper tip.
+repeated in ein's stdout. If you see zeros or spurious values, something is wrong. The values of 0.19 are the OPPOSITE of the z-coordinate of the table in Baxter's base frame. One is the current reading and the other is an average. The third number is the difference. If the difference is small, the average did not "catch up", so run it again, but if the end effector is stationary when you issue the command, it should run for enough iterations to stabilize during one call. Note that the end effector position as reported by ein in the main window is NOT the coordinate of the tip of the gripper, but is about 10 cm behind the stock parallel gripper tip.
 
 Issue 
 ```
-saveCalibration ;
+saveCalibration 
 ```
 and you should see something like
 ```
@@ -118,11 +118,11 @@ The table height is now set for this arm and will be reloaded to this value if y
 
 It is important to mask out the gripper from the wrist camera image.  Ein ships with masks for the small parallel electric gripper finger that comes with Baxter, but odds are you will have to make your own. Use 
 ```
-1 changeToHeight assumeCalibrationPose ;
+1 changeToHeight assumeCalibrationPose 
 ```
 to move to a good IK spot. It would be good to include this point in your workspace. Now, put a textured background on the table so that it covers the entire wrist cam image. The camera should not change saturation level significantly while looking at different portions of the background. Issue
 ```
-setGripperMaskWithMotion ;
+setGripperMaskWithMotion 
 ```
 and watch as
 ```
@@ -130,7 +130,7 @@ and watch as
 ```
 changes. Experiment with different backgrounds. You can manually modify this mask and save it as a binary bitmap if the auto mask fails. You can check gripper mask coverage in the Object Map Viewer. Issue
 ```
-density ;
+density 
 ```
 to refresh the frame in Object Map Viewer. The gripper mask should appear in transparent blue. 
 
@@ -138,11 +138,11 @@ to refresh the frame in Object Map Viewer. The gripper mask should appear in tra
 
 If your range map scans have a double image, you probably need to calibrate the offset of the IR range finder from the end effector z axis.  You need an IR opaque cylindrical object (henceforth IR Marker) of about 0.5 cm diameter and 1-2 cm height. Issue 
 ```
-closeGripper 1 changeToHeight assumeCalibrationPose ;
+closeGripper 1 changeToHeight assumeCalibrationPose 
 ```
 then drive the arm down so that the end effector tip clears the IR Marker by 2 cm and position the marker directly under the gripper tip, which is at 0 in the local xy plane of the end effector. Issue 
 ```
-setIROffset ;
+setIROffset 
 ```
 and read the output. It will tell you how much it was adjusted. If it is calibrated well, you should see a single image of IR Marker in the Range Map View.
 
@@ -156,7 +156,7 @@ to save.
 
 You must perform table height calibration with 
 ```
-setTable ;
+setTable 
 ```
 as described above before calibrating the camera. 
 
@@ -166,11 +166,11 @@ You need a light colored background on the table that will span the camera image
 
 Issue
 ```
-closeGripper 1 changeToHeight assumeCalibrationPose ;
+closeGripper 1 changeToHeight assumeCalibrationPose 
 ```
 and steer the end effector down so that the tip of the gripper (or 0 in the end effector local xy plane) is just above Image Marker. Now issue
 ```
-calibrateRGBCameraIntrinsics openGripper ;
+openGripper calibrateRGBCameraIntrinsics 
 ```
 Check the Object Viewer to make sure the gripper is masked out. It can easily register as the darkest point and require a restart.  Watch the Wrist View either in the Ein window or in its own window. Each time the darkness is detected, a red targeting box will appear around the detected point. The arm will move soon after detection, so you must watch and ensure that the box is around Image Marker as soon as it appears; the marker will remain in the old spot as the camera image changes.  If a single red box appears in a place other than directly over the center of Image Marker, the calibration is bad and you must restart. You may find it necessary to increase the coverage of your light colored background.
 
@@ -182,7 +182,7 @@ It is very useful to monitor ein's stdout to get a feel for the rhythm of the pr
 
 Once calibration has finished, you should see a green cross over Image Marker. Calibration happens at 4 heights (heights 0, 1, 2, and 3) and the results are interpolated. This has worked pretty well so far. If one of the 4 levels is bad, it will affect adjacent levels. Right now everything happens on level 1 by default, so let's check the accuracy at level 1. Issue
 ```
-1 changeToHeight ;
+1 changeToHeight 
 ```
 and make sure the green cross is directly over Image Marker. Move around the xy plane. The green cross should be within a centimeter or two of Image Marker within a quarter screen width of the vanishing point and should exhibit less error near the vanishing point. You can notice the quantization induced by the joint sensors, and if you are accurate to within a small multiple of that noise, things are good.
 
@@ -196,23 +196,23 @@ to save.
 
 To view the current classes, issue:
 ```
-printClassLabels ;
+printClassLabels 
 ```
 
 ## Scans
 Scanning consumes EePoseWords from the stack. See [Arm Buttons and Annotation](https://github.com/h2r/ein/wiki/Arm-Buttons-and-Annotation) for details on how to put pose words on the stack. Running
 ```
-pauseStackExecution pushCurrentPose ;
+currentPose 
 ```
 is one way.
 The consumed poses are
 interpreted differently depending upon which of the two scans are performed:
 ```
-<EePoseWord> <EePoseWord> scanObjectStreamWaypoints3d ;
+<EePoseWord> <EePoseWord> scanObjectStreamWaypoints3d 
 ```
 or
 ```
-<EePoseWord> <EePoseWord> scanObjectStreamWaypointsIR ;
+<EePoseWord> <EePoseWord> scanObjectStreamWaypointsIR 
 ```
 For scanObjectStreamWaypoints3d, poses are interpreted as grasp annotations.
 For scanObjectStreamWaypointsIR, poses are interpreted as heights and base points for IR scanning.
@@ -226,62 +226,62 @@ and named according to the time at which they were created, the robot serial num
 # Process raw data of each collected class.
 ```
 endArgs "autoClass5_left" "autoClass4_left" setClassLabels ;
-"autoClass4_left" setTargetClass ;
-populateStreamBuffers ;
+"autoClass4_left" setTargetClass 
+populateStreamBuffers 
 ```
 After this operation completes (ein will return from being frozen) run: 
 ```
-integrateImageStreamBufferCrops ;
+integrateImageStreamBufferCrops 
 ```
 Wait for populateStreamBuffers to complete successfully before moving to integrateImageStreamBufferCrops 
 
 Alternatively, you can do the three operations above in one line  per class as follows:
 ```
-integrateImageStreamBufferCrops populateStreamBuffers "class" setTargetClass ;
+integrateImageStreamBufferCrops populateStreamBuffers "class" setTargetClass 
 ```
 
 Then run the below "trainModelsFromLabels" command
 
 During training, these two commands are issued to generate the range map and servo images, respectively:
 ```
-integrateRangeStreamBuffer ;
-integrateImageStreamBufferServoImages ;
+integrateRangeStreamBuffer 
+integrateImageStreamBufferServoImages 
 ```
 You don't need to run them again but can if you collect more registered data.
 
 # Cache detector data for each class.
 ```
-trainAndWriteFocusedClassKnn ;
+trainAndWriteFocusedClassKnn 
 ```
 
 # Load detectors for a specified subset of objects.
 ```
-trainModelsFromLabels endArgs "autoClass5_left" "autoClass4_left" setClassLabels ;
+trainModelsFromLabels endArgs "autoClass5_left" "autoClass4_left" setClassLabels 
 ```
 ```
-"autoClass4_left" setTargetClass ;
-pickFocusedClass 1 changeToHeight assumeBeeHome ;
+"autoClass4_left" setTargetClass 
+assumeBeeHome 1 changeToHeight pickFocusedClass  
 ```
 or
 ```
-createCachedClassifierFromClassLabels ;
+createCachedClassifierFromClassLabels 
 ```
 # Map objects in workspace yielding detections.
 ```
-mappingPatrol clearMapForPatrol clearBlueBoxMemories ;
+clearMapForPatrol clearBlueBoxMemories mappingPatrol 
 ```
 ```
-mapLocal ;
+mapLocal 
 ```
 ```
-"autoClass4_left" deliverTargetObject ;
+"autoClass4_left" deliverTargetObject 
 ```
 ```
-setPlaceModeToHold ;
+setPlaceModeToHold 
 ```
 ```
-zeroGOn ;
-zeroGOff ;
+zeroGOn 
+zeroGOff 
 ```
 # Get workspace detections to your external program, send commands to ein over a topic.
 ```
@@ -290,4 +290,3 @@ zeroGOff ;
 ```
 /ein/left/forth_commands
 ```
-
