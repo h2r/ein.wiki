@@ -8,7 +8,10 @@
 /* right arm, x y z qx qy qz qw */
 ```
 
-pointToClearanceMap aboutFace
+```
+pointToClearanceMap 
+aboutFace
+```
 
 
 ## Scanning
