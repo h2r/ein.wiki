@@ -42,28 +42,35 @@ Object viewer blue boxes too large? Are there not enough blue boxes? Try adjusti
 
 Blue boxes erasing eachother? Change their size.
 ```
-FakeBBWidth
-50 SetFakeBBWidth
+fakeBBWidth
+50 setFakeBBWidth
 ```
 
 Empty space stomping the blue boxes? Adjust the buffer skirt within the gray box that doesn't get mapped.
 ```
-MapGrayBoxPixelSkirtCols
-110 SetMapGrayBoxPixelSkirtCols
-MapGrayBoxPixelSkirtRows
-60 SetMapGrayBoxPixelSkirtRows
+mapGrayBoxPixelSkirtCols
+110 setMapGrayBoxPixelSkirtCols
+mapGrayBoxPixelSkirtRows
+60 setMapGrayBoxPixelSkirtRows
 ```
 
 Blue boxes dissolving?
 ```
-MapFreeSpacePixelSkirt
-25 SetMapFreeSpacePixelSkirt
+mapFreeSpacePixelSkirt
+25 setMapFreeSpacePixelSkirt
 ```
 
 Advanced features for mapping
 ```
 1 setMapAutoPick 
 5 setMapServoMode 
+```
+
+```
+searchProximity
+23 setSearchProximity
+pursuitProximity
+5 setPursuitProximity
 ```
 
 ## Pick and Place
