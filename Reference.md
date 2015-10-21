@@ -8,6 +8,9 @@
 /* right arm, x y z qx qy qz qw */
 ```
 
+pointToClearanceMap aboutFace
+
+
 ## Scanning
 
 The stream images are subsampled with a probability which is expected to result in a fixed number of classification crops per class. That fixed number is specified by issuing:
@@ -182,4 +185,3 @@ to undo.
 ## Internal Data
 
 ## ROS Topics
-
