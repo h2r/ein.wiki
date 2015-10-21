@@ -40,6 +40,20 @@ Object viewer blue boxes too large? Are there not enough blue boxes? Try adjusti
 30 35 setTrackbarLoHi
 ```
 
+Blue boxes erasing eachother? Change their size.
+```
+FakeBBWidth
+50 SetFakeBBWidth
+```
+
+Empty space stomping the blue boxes? Adjust the buffer skirt within the gray box that doesn't get mapped.
+```
+MapGrayBoxPixelSkirtCols
+110 SetMapGrayBoxPixelSkirtCols
+MapGrayBoxPixelSkirtRows
+60 SetMapGrayBoxPixelSkirtRows
+```
+
 Advanced features for mapping
 ```
 1 setMapAutoPick 
