@@ -54,6 +54,12 @@ MapGrayBoxPixelSkirtRows
 60 SetMapGrayBoxPixelSkirtRows
 ```
 
+Blue boxes dissolving?
+```
+MapFreeSpacePixelSkirt
+25 SetMapFreeSpacePixelSkirt
+```
+
 Advanced features for mapping
 ```
 1 setMapAutoPick 
