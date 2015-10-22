@@ -65,7 +65,7 @@ Advanced features for mapping
 1 setMapAutoPick 
 5 setMapServoMode 
 ```
-
+Green dots in the map will be visited, and the arm will pursue objects into the yellow dots. The numbers are the distance from the red, so larger numbers mean less space.
 ```
 searchProximity
 23 setSearchProximity
