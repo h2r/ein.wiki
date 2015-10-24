@@ -27,6 +27,13 @@ To keep the robot from trying to center the object at the beginning of a scan, i
 setScanModeNotCentered 
 /* default is setScanModeCentered */
 ```
+## Servoing
+
+```
+2 setGradientServoSoftMaxIterations
+4 setGradientServoHardMaxIterations
+5 setMappingServoTimeout
+```
 
 ## Mapping
 
