@@ -13,5 +13,6 @@ You can press the shoulder button to enable or disable Baxter.
 * [Arm Buttons and Annotation](https://github.com/h2r/ein/wiki/Arm-Buttons-and-Annotation)
 * [Unattended Behavior](https://github.com/h2r/ein/wiki/Unattended-Behavior)
 * [Reference](https://github.com/h2r/ein/wiki/Reference)
+* [Back](https://github.com/h2r/ein/wiki/Back)
 * [Sequences](https://github.com/h2r/ein/wiki/Sequences)
 * [History](https://github.com/h2r/ein/wiki/History)
