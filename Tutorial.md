@@ -118,7 +118,7 @@ The table height is now set for this arm and will be reloaded to this value if y
 
 It is important to mask out the gripper from the wrist camera image.  Ein ships with masks for the small parallel electric gripper finger that comes with Baxter, but odds are you will have to make your own. Use 
 ```
-1 changeToHeight assumeCalibrationPose 
+assumeCalibrationPose 1 changeToHeight 
 ```
 to move to a good IK spot. It would be good to include this point in your workspace. Now, put a textured background on the table so that it covers the entire wrist cam image. The camera should not change saturation level significantly while looking at different portions of the background. Issue
 ```
