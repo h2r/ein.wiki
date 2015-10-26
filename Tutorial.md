@@ -121,7 +121,7 @@ It is important to mask out the gripper from the wrist camera image.  Ein ships 
 ```
 assumeCalibrationPose 1 changeToHeight 
 ```
-to move to a good IK spot. It would be good to include this point in your workspace. Now, put a textured background on the table so that it covers the entire wrist cam image. The camera should not change saturation level significantly while looking at different portions of the background. Issue
+to move to a good IK spot. It would be good to include this point in your workspace. Now, put a colorfully textured background on the table so that it covers the entire wrist cam image. The camera should not change saturation level significantly while looking at different portions of the background. Issue
 ```
 setGripperMaskWithMotion 
 ```
