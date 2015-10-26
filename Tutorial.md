@@ -78,14 +78,15 @@ These quantities need to be set for each arm separately.
 
 Ein assumes you will be working on flat table parallel to Baxter's xy plane and that you will restrict the working area so that distracting objects are not visible from the crane grasp pose within the workspace, or "fenced region". This can be observed in the Object Map View which can be viewed in its own window and is replicated in the ein main window. It is the red box. The large oriented circle in the center of the map is Baxter and the small oriented circle is the end effector projected into the plane of the workspace.
 
-Right now you need to change the values of 
+Use the getters and setters 
 ```
-ms->config.mapSearchFenceXMin = -0.75;
-ms->config.mapSearchFenceXMax = 1.00;
-ms->config.mapSearchFenceYMin = -1.25;
-ms->config.mapSearchFenceYMax = 1.25;
+mapSearchFenceXMin
+-0.75 setMapSearchFenceXMin
+1.00 setMapSearchFenceXMax
+-1.25 setMapSearchFenceYMin
+1.25 setMapSearchFenceYMax
 ```
-within pilotInit() in ein.cpp and recompile to change the fence. Note that these are set twice, once for each hand, so make sure you are changing the values you think you are.
+to change the fence. Note that these are set twice, once for each hand, so make sure you are changing the values you think you are.
 
 If the fence is not set sufficiently within the working area, ein will become distracted during mapping, causing the workflow to slow and introducing spurious detections. Although spurious detections can be ignored by creating a background image class, it is best to set the fence carefully. If ein gets distracted by the table edge, floor, or another out of workspace object, you should adjust your fence to prevent it.
 
