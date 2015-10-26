@@ -114,25 +114,6 @@ Writing calibration information to /home/oberlin/dev/catkin_ws/src/ein/streamTes
 ```
 The table height is now set for this arm and will be reloaded to this value if you restart.
 
-## Gripper mask.
-
-It is important to mask out the gripper from the wrist camera image.  Ein ships with masks for the small parallel electric gripper finger that comes with Baxter, but odds are you will have to make your own. Use 
-```
-assumeCalibrationPose 1 changeToHeight 
-```
-to move to a good IK spot. It would be good to include this point in your workspace. Now, put a textured background on the table so that it covers the entire wrist cam image. The camera should not change saturation level significantly while looking at different portions of the background. Issue
-```
-setGripperMaskWithMotion 
-```
-and watch as
-```
-(data_dir)/config/leftGripperMask.bmp
-```
-changes. Experiment with different backgrounds. You can manually modify this mask and save it as a binary bitmap if the auto mask fails. You can check gripper mask coverage in the Object Map Viewer. Issue
-```
-density 
-```
-to refresh the frame in Object Map Viewer. The gripper mask should appear in transparent blue. 
 
 ## IR sensor offset.
 
@@ -198,6 +179,27 @@ To view the current classes, issue:
 ```
 printClassLabels 
 ```
+
+## Gripper mask.
+
+It is important to mask out the gripper from the wrist camera image.  Ein ships with masks for the small parallel electric gripper finger that comes with Baxter, but odds are you will have to make your own. Use 
+```
+assumeCalibrationPose 1 changeToHeight 
+```
+to move to a good IK spot. It would be good to include this point in your workspace. Now, put a textured background on the table so that it covers the entire wrist cam image. The camera should not change saturation level significantly while looking at different portions of the background. Issue
+```
+setGripperMaskWithMotion 
+```
+and watch as
+```
+(data_dir)/config/leftGripperMask.bmp
+```
+changes. Experiment with different backgrounds. You can manually modify this mask and save it as a binary bitmap if the auto mask fails. You can check gripper mask coverage in the Object Map Viewer. Issue
+```
+density 
+```
+to refresh the frame in Object Map Viewer. The gripper mask should appear in transparent blue. 
+
 
 ## Scans
 Scanning consumes EePoseWords from the stack. See [Arm Buttons and Annotation](https://github.com/h2r/ein/wiki/Arm-Buttons-and-Annotation) for details on how to put pose words on the stack. Running
