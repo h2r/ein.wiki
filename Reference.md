@@ -8,8 +8,13 @@
 /* right arm, x y z qx qy qz qw */
 ```
 
+This useful command snaps the arm to the green strip in the clearance map and points in the direction traveled to get there:
 ```
 pointToClearanceMap 
+```
+
+This one turns the last joint by pi radians: 
+```
 aboutFace
 ```
 
@@ -79,6 +84,8 @@ searchProximity
 pursuitProximity
 5 setPursuitProximity
 ```
+
+This useful command snaps you in
 
 ## Pick and Place
 
