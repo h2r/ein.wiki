@@ -21,6 +21,8 @@ When you issue a command through the repl you must end with a " ;", space follow
 
 Especially if you never have, now would be a good time to run the arm calibration that Rethink provides. First make sure that there are no objects or obstructions, including tables and people, within Baxter's reach; calibration involves a wide range of arm movements and you don't want to damage anything.
 
+Remove the parallel electric (or any other) gripper from the arm.
+
 Next, run
 ```
 rosrun baxter_tools calibrate_arm.py -l left
