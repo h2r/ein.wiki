@@ -39,5 +39,5 @@ See [Reference](https://github.com/h2r/ein/wiki/Reference) for more details abou
 
 All together now, this is a good one-liner:
 ```
-endArgs "kr_dash2" setClassLabels 2 gradientServoSoftMaxIterations 2 gradientServoHardMaxIterations 1 mappingServoTimeout createCachedClassifierFromClassLabels 1 setMapAutoPick 2 setMapServoMode 1 setSnapToFlushGrasp 1 setRandomPositionAfterPick mapAndPickL
+endArgs "kr_dash2" setClassLabels 2 setGradientServoSoftMaxIterations 2 setGradientServoHardMaxIterations 1 mappingServoTimeout createCachedClassifierFromClassLabels 1 setMapAutoPick 2 setMapServoMode 1 setSnapToFlushGrasp 1 setRandomPositionAfterPick mapAndPickL
 ```
