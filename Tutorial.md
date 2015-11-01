@@ -137,6 +137,14 @@ density
 ```
 to refresh the frame in Object Map Viewer. The gripper mask should appear in transparent blue. 
 
+## IK Map. 
+
+Ein caches the IK success for the arm in various locations in the crane pose.  This forms a matrix indexed by x,y,z (where the orientation is always fixed with the arm pointing downward.)  Each cell contains whether the IK was successful, failed, or found the arm in collision for that pose. 
+
+Ein still uses the Baxter IK service at runtime to compute joint angles, since the service seems to do a good job finding joint angles that require relatively little motion between the desired position and the arm's current position (exploiting the free parameter to do this.) Additionally the service performs self-collision checking.  
+
+We have integrated IKFast into ein, and verified that its end effector position error is very small (indistinguishable from the IK Service that comes with Baxter).  However IKFast does not perform collision checking, and we have not yet added a collision checking capability to Ein, so we still use the service within Ein.  (Note:  you might wonder if you need new IK fast plugins for each Baxter, since each robot has its own URDF.  In fact, since the only joint that is different between Baxters is where the arm is welded to the body, the IKFast model does not need to be different for different robots.  However, there is a *bug* in the Baxter SDK URDF in which the left_endpoint and right_endpoint links are offset by 4.5mm compared to the URDF that ships with the Baxter SDK and the URDF obtained from /robot_description.  This difference results in 4.5mm of position error when using IKFast naively.  However it is possible to correct for this at runtime by transforming the desired end effector position by 4.5mm and transforming it back. Another fix would be to rerun IK Fast to generate new plugins, but I couldn't get it to run on the /robot_description URDF.)
+
 
 ## IR sensor offset.
 
