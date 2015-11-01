@@ -53,9 +53,10 @@ To remove 3d grasps, delete or edit the yaml file in `objects/blueBowl/ein/3dGra
 ## 2d Grasp Points
 You can annotate 2d grasps on the grasp memory grid, where coordinates are in centimeters, zAboveTable is in meters, and graspOrientation is 1,2,3 or 4: 
 ```
-x y graspOrientation zAboveTable annotate2dGrasp loadMarginalGraspMemory
-writeFocusedClass
+/* x y graspOrientation zAboveTable annotate2dGrasp loadMarginalGraspMemory */
+incrementTargetClass 6 12 3 0 annotate2dGrasp loadMarginalGraspMemory shiftIntoGraspGear3 writeFocusedClass
 ```
+The above command annotates a grasp at the center of the servo template and is used for the kr_bar models.
 
 # Pick Commands
 
