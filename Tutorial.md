@@ -205,7 +205,7 @@ You need a light colored background on the table that will span the camera image
 
 Issue
 ```
-closeGripper 1 changeToHeight assumeCalibrationPose 
+closeGripper assumeCalibrationPose 1 changeToHeight
 ```
 and steer the end effector down so that the tip of the gripper (or 0 in the end effector local xy plane) is just above Image Marker. Now issue
 ```
