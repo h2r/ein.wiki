@@ -177,7 +177,7 @@ saveIkMap saveIkMapAtHeight
 
 If your range map scans have a double image, you probably need to calibrate the offset of the IR range finder from the end effector z axis.  You need an IR opaque cylindrical object (henceforth IR Marker) of about 0.5 cm diameter and 1-2 cm height. Issue 
 ```
-closeGripper 1 changeToHeight assumeCalibrationPose 
+closeGripper assumeCalibrationPose 1 changeToHeight 
 ```
 then drive the arm down so that the end effector tip clears the IR Marker by 2 cm and position the marker directly under the gripper tip, which is at 0 in the local xy plane of the end effector. Issue 
 ```
