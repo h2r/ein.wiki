@@ -237,7 +237,17 @@ To view the current classes, issue:
 ```
 printClassLabels 
 ```
+## Mapping the Table
 
+Ein ships with models for a few objects around our lab, and we plan to add models for standard objects that most labs should have, such as an ICRA Standard Duckie.  If you don't yet have a model, you'll need to train a model (described below).  
+
+For the mapping commands, there is a concept of "active" classes that it will use during mapping. If there are lots and lots of active classes (more than 10? We haven't determined an exact upper bound), classification will be slower, and it will also make more errors. So at any give time you want just a few to be around.
+
+You can see what ones are there by running "pushClassLabels" and it will push them on the stack as strings.
+
+You can set them by running 'endArgs "redMug" "blueMug" setClassLabels'. redMug and blueMug must be directories in default/objects' (or whatever your config directory is).  Those directories should contain "thumbnail.png" as well as an "ein" directory which contains the object model. 
+
+After doing a scan, the directory will have a weird name that contains the robot's serial number and a timestamp; we often go back and rename the directory to something human-meaningful (e.g., "redMug") and reload it. 
 
 ## Scans
 Scanning consumes EePoseWords from the stack. See [Arm Buttons and Annotation](https://github.com/h2r/ein/wiki/Arm-Buttons-and-Annotation) for details on how to put pose words on the stack. Running
