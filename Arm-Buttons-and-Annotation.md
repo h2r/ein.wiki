@@ -1,3 +1,23 @@
+# Mouse Control From Wrist View
+
+Left click in Wrist View to move the blue-yellow reticle and print its coordinates at the command line.
+Right click in Wrist View to translate the vanishing point to the point clicked by moving the arm.
+Middle click in Wrist View to pick whats under the vanishing point in the current orientation.
+
+# Pixel Servo
+
+To move the arm so that the vanishing point is over the point (x,y) in the wrist view and rotate the wrist by theta radians, issue
+
+```
+x y theta pixelServo
+``` 
+
+and to pick what is under the vanishing point, issue
+
+```
+pixelServoPickUnderVanishingPoint
+```
+
 # Arm Buttons
 
 Pressing the arrow button on the arm clears the call stack.
