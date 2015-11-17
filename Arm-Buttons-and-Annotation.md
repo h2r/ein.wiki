@@ -1,6 +1,6 @@
 # Mouse Control From Wrist View
 
-Left click in Wrist View to move the blue-yellow reticle and print its coordinates at the command line.
+Left click in Wrist View to move the blue-yellow reticle and print its coordinates at the command line. For now, this also performs a rotation about the vanishing point, measured from positive x axis, as if the wristview were a blackboard and you were in trig class.
 Right click in Wrist View to translate the vanishing point to the point clicked by moving the arm.
 Middle click in Wrist View to pick whats under the vanishing point in the current orientation.
 
