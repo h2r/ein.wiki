@@ -18,6 +18,35 @@ This one turns the last joint by pi radians:
 aboutFace
 ```
 
+```
+quarterTurn
+```
+
+### Joint Control
+
+Initially, the control mode is set to End Effector Position mode. You can switch to Joint Angle Control Mode by issuing
+
+```
+setControlModeAngles
+```
+and switch back to End Effector Position mode with 
+```
+setControlModeEePosition
+```
+You can print the current joint angles to the Ein stdout with
+```
+printJointAngles
+```
+When in Joint Angle mode you can set the joint angles with e.g.
+```
+-0.5 -0.57933 -0.643056 1.37098 0.648439 0.1 -0.1 moveJointsToAngles
+```
+and you can move one joint by 0.1 by issuing
+```
+0 0 0 0 0 0 0.1 moveJointsByAngles
+```
+
+BE CAREFUL
 
 ## Scanning
 
