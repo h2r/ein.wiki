@@ -4,7 +4,7 @@ First you will have need to have set up an empty background map. Do this by spir
 
 # Scanning Object
 
-The command ``tempFullScan`` (defined in ein/back/scene.back) will create a folder called autoclass_DATESTRING which contains a thumbnail and a SLFG model of the object that was scanned. Be sure to rename this folder to something more descriptive (for the purposes of this page, we will use the name "myObject").
+The command ``tempQuickScan`` (defined in ein/back/scene.back) will create a folder called autoclass_DATESTRING which contains a thumbnail and a SLFG model of the object that was scanned. Be sure to rename this folder to something more descriptive (for the purposes of this page, we will use the name "myObject").
 
 # Loading Object Model Into Ein
 
