@@ -1,6 +1,6 @@
 # Preparing Workspace
 
-First you will have need to have set up an empty background map (see TODO to find out how). Be sure to be pointed directly down (``shiftIntoGraspGear1``), and at height 1 (``1 changeToHeight``).
+First you will have need to have set up an empty background map. Do this by spiral scanning the empty workspace and saving the result as a focused class, then load that class as the background. Be sure to be pointed directly down (``shiftIntoGraspGear1``), and at height 1 (``1 changeToHeight``).
 
 # Scanning Object
 
