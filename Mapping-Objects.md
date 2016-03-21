@@ -12,7 +12,7 @@ Now we need to set class labels. The command
 
 ``endArgs "myObject" setClassLabels`` 
 
-will do this. Check in ein stdout that the object was loaded with nonzero width and height.
+will do this (the quotes are necessary). Check in ein stdout that the object was loaded with nonzero width and height.
 
 # Annotating Grasp
 
