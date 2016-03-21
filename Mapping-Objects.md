@@ -16,7 +16,7 @@ will do this (the quotes are necessary). Check in ein stdout that the object was
 
 # Annotating Grasp
 
-After you have this folder, you will want to annotate a grasp. To do this, run ``tempSceneLock3dGrasp``. This will estimate the pose of the object and record it for relative grasp calculation.
+After you have this folder, you will want to annotate a grasp. To do this, run ``tempSceneLock3dGrasp``. This will estimate the pose of the object and record it for relative grasp calculation. You may need to go into scene.back and change the command ``tempReconstructServoToBestSceneObject`` to ``tempServoToBestSceneOject``.
 
 Next, put the arm at the place you want the grasp to be, at any 3d orientation. 
 
