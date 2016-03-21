@@ -69,6 +69,7 @@ Baxter robots have 7DOF arms. Ein references each joint by a number from 1 to 7.
 Let's try controlling a joint. There are words in Ein that allow you to adjust the relative value of each joint. To increase the first joint, issue ``arm1Up``. This will increase the angle of that joint by the current grid size. Note that the current grid size is measured in cm for EE mode, and radians for joint controller mode.
 
 Change the grid size with the command ``# setGridSize``
+Change the speed of movement with ``#setSpeed``
 
 All joints have words to increase and decrease relative joint angles. They are of the form ``arm#Up`` and ``arm#Down``.
 
