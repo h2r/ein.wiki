@@ -4,7 +4,7 @@ First you will have need to have set up an empty background map (see TODO to fin
 
 # Scanning Object
 
-The command tempFullScan (defined in ein/back/scene.back) will create a folder called autoclass_DATESTRING which contains a thumbnail and a SLFG model of the object that was scanned. Be sure to rename this folder to something more descriptive (for the purposes of this page, we will use the name "myObject").
+The command ``tempFullScan`` (defined in ein/back/scene.back) will create a folder called autoclass_DATESTRING which contains a thumbnail and a SLFG model of the object that was scanned. Be sure to rename this folder to something more descriptive (for the purposes of this page, we will use the name "myObject").
 
 # Loading Object Model Into Ein
 
@@ -12,7 +12,7 @@ Now we need to set class labels. The command
 
 ``endArgs "myObject" setClassLabels`` 
 
-will do this (the quotes are necessary). Check in ein stdout that the object was loaded with nonzero width and height.
+will do this (the quotes are necessary). Check in ein stdout that the object was loaded with nonzero width and height. Note that ``setClassLabels`` will unload any other class labels. 
 
 # Annotating Grasp
 
