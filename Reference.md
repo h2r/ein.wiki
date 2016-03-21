@@ -5,7 +5,7 @@
 0.5 setSpeed 
 0.01 setGridSize
 0.6 -0.47 -0.017 0 1 0 0 moveToEEPose 
-/* right arm, x y z qx qy qz qw */
+/* x y z qx qy qz qw */
 ```
 
 This useful command snaps the arm to the green strip in the clearance map and points in the direction traveled to get there:
@@ -22,6 +22,32 @@ aboutFace
 quarterTurn
 ```
 
+### IK Mode
+There are two IK solvers in Ein. Service Mode uses Baxter's built-in IK solver. IK Fast mode uses a C++ library called IK Fast to implement its IK solver. To switch to Service Mode, use the following command:
+```
+ikModeService
+```
+
+To switch to Fast mode, use the following command:
+```
+ikModeIkFast
+```
+
+While in Fast mode, there are 3 different modes that allow the IK to choose paths that best suit your needs.
+
+0 - local. No big joints flip, allows precision and smoothest curves. Prevents arm from making radical joint assumptions.
+1 - global. Keeps arm maximally arched. Tries to create best arch for end effector. May cause jittery movement to compensate for optimal arch.
+2 - switching. tries to keep smooth movement everywhere pointing straight down/small angles. But if there are extreme changes in joints, it won't necessarily be smooth but will attempt to prevent large flips in joint. 
+
+You may set the current Fast Mode by using the following command (this example sets the mode to 0).
+
+```
+0 setCurrentIKFastMode
+```
+
+In application, use service mode to get where you need to go, use global mode to make sure arm is in good initial position, and local mode for precise movement.
+
+
 ### Joint Control
 
 Initially, the control mode is set to End Effector Position mode. You can switch to Joint Angle Control Mode by issuing
@@ -37,14 +63,56 @@ You can print the current joint angles to the Ein stdout with
 ```
 printJointAngles
 ```
-When in Joint Angle mode you can set the joint angles with e.g.
+
+Baxter robots have 7DOF arms. Ein references each joint by a number from 1 to 7. Joint 1 is the joint closest to the base, and joint 7 is the joint closest to the end effector.
+
+Let's try controlling a joint. There are words in Ein that allow you to adjust the relative value of each joint. To increase the first joint, issue ``arm1Up``. This will increase the angle of that joint by the current grid size. Note that the current grid size is measured in cm for EE mode, and radians for joint controller mode.
+
+Change the grid size with the command ``# setGridSize``
+
+All joints have words to increase and decrease relative joint angles. They are of the form ``arm#Up`` and ``arm#Down``.
+
+Sometimes you want to change an angle by an arbitrary amount, and not just one grid size unit. To increase a joint by 0.3 radians for instance, issue ``0.3 arm#By``. To decrease the joint by 0.5, issue ``-0.5 arm#By``.
+
+Now we can change any one joint by an arbitrary amount. But what if we want to change 2, or 3, or all at once? To do that, first we need to make a pose word. 
+
+
+We can use the command ``moveJointsByAngles`` to achieve this. This command takes 7 arguments, which are the doubles you want each joint to move by. To move joints 1 and 2 by 0.1 and -0.2 respectively, issue
+```
+0.1 -0.2 0 0 0 0 0 moveJointsByAngles
+```
+
+Sometimes you know the absolute values of each joint angle you want. You can set the absolute values with the command ``moveJointsToAngles``. For example,
 ```
 -0.5 -0.57933 -0.643056 1.37098 0.648439 0.1 -0.1 moveJointsToAngles
 ```
-and you can move one joint by 0.1 by issuing
+moves the joints to those exact angles.
+
+To get Baxter's currently assumed joint angles, use the following command:
+``currentJointWord``
+
+To push an armPoseWord to the stack, use the following command with the 7 desired joint angles:
 ```
-0 0 0 0 0 0 0.1 moveJointsByAngles
+.2 0 .3 0 .1 -.1 -.2 createArmPose
 ```
+
+To assign a word to the element on top of the stack, put the name of the storing variable in quotations and use the store command as follows:
+
+```
+"homePosition" store
+```
+
+To create a word for the current arm Pose, you can the following:
+```
+currentJointWord "baxterCurrentJointAngles" store
+```
+
+With a posed saved in a word, such as "homePosition", we can issue the following command:
+
+```
+homePosition moveJointsToAngles
+```
+NOTE: There are only quotes when initializing the variable. Afterwards, you do not use quotes.
 
 BE CAREFUL
 
