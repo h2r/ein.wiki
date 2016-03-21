@@ -30,3 +30,16 @@ If you already have an EEPose saved,  use ``EEPOSE add3dGraspPoseWord`` to save 
 
 After you're done, enter ``writeFocusedClass`` to save the 3d grasp to the "myObject" folder.
 
+# Manipulating Object
+
+Make sure only one focused class is loaded. 
+
+``tempSceneClearPredictedObjects``, and ``clearBlueBoxMemories`` will clean your workspace of predicted objects. 
+
+``sceneClearObservedMap`` will clean the observed map.
+
+``setPlaceModeToHold`` will keep the arm stationary after attempting the grasp.
+
+``tempMapFocusedClass`` will run a spiral scan and detect the focused class for you. It will place a blue box around "myObject".
+
+``deliverTargetObject`` (focused and target are synonymous) will grasp the object.
