@@ -45,3 +45,5 @@ Make sure only one focused class is loaded.
 ``deliverTargetObject`` (focused and target are synonymous) will grasp the object.
 
 If you want grasps to press until effort (good for crane grasps), issue ``1 setSnapToFlushGrasp``. If you do not, issue ``0 setSnapToFlushGrasp``.
+
+If the object is tall, you may knock it over trying to grasp it. Issue ``ikModeIkFast 1 setCurrentIKFastMode``. change back to ``ikModeService`` after the grasp.
