@@ -34,7 +34,7 @@ After you're done, enter ``writeFocusedClass`` to save the 3d grasp to the "myOb
 
 Make sure only one focused class is loaded. 
 
-``tempSceneClearPredictedObjects``, and ``clearBlueBoxMemories`` will clean your workspace of predicted objects. 
+``sceneClearPredictedObjects``, and ``clearBlueBoxMemories`` will clean your workspace of predicted objects. 
 
 ``sceneClearObservedMap`` will clean the observed map.
 
