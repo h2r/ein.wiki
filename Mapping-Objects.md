@@ -43,3 +43,5 @@ Make sure only one focused class is loaded.
 ``tempMapFocusedClass`` will run a spiral scan and detect the focused class for you. It will place a blue box around "myObject".
 
 ``deliverTargetObject`` (focused and target are synonymous) will grasp the object.
+
+If you want grasps to press until effort (good for crane grasps), issue ``1 setSnapToFlushGrasp``. If you do not, issue ``0 setSnapToFlushGrasp``.
